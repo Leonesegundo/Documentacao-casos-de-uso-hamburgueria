@@ -1,0 +1,75 @@
+@startuml DiagramaAtividade_UC03_GerenciarConta
+
+title Diagrama de Atividades - UC03: Gerenciar Conta
+
+start
+:Usuário solicita acesso ao Gerenciar Conta;
+:Sistema verifica autenticação do usuário;
+
+if (Usuário está autenticado?) then (Não [FE01])
+  :Sistema direciona usuário para UC02 (Efetuar Login);
+  stop
+else (Sim [FP01])
+  :Sistema apresenta operações disponíveis na conta;
+  
+  switch (Qual operação foi selecionada?)
+  case ( Alterar Dados da Conta [FA01] )
+    :Sistema apresenta dados para edição;
+    :Usuário altera os dados e confirma;
+    if (Validar e salvar dados) then (Sucesso)
+      :Sistema confirma alteração;
+    else (Dados inválidos [FE02] ou Falha [FE03])
+      :Sistema destaca campos a corrigir ou informa falha;
+    endif
+    stop
+
+  case ( Selecionar Opção de Nota Fiscal [FA02] )
+    :Sistema apresenta opções de recebimento;
+    :Usuário seleciona a opção e confirma;
+    :Sistema salva a opção escolhida e confirma;
+    stop
+
+  case ( Visualizar Cartão Fidelidade [FA03] )
+    :Sistema exibe selos acumulados no cartão fidelidade;
+    stop
+
+  case ( Gerenciar Endereços [FA06] )
+    :Sistema lista opções de endereços;
+    switch (Operação de Endereço)
+    case ( Cadastrar [FA07] )
+      :Usuário preenche formulário e confirma;
+      :Sistema valida, cadastra e confirma;
+    case ( Visualizar [FA08] )
+      :Sistema exibe lista de endereços;
+    case ( Alterar [FA09] )
+      :Usuário altera endereço selecionado e confirma;
+    case ( Excluir [FA10] )
+      :Usuário confirma exclusão e sistema remove;
+    case ( Definir Cobrança/Entrega [FA11] )
+      :Usuário seleciona endereços e sistema salva;
+    case ( Favoritar [FA12] )
+      :Usuário escolhe endereço favorito e sistema salva;
+    endswitch
+    stop
+
+  case ( Desativar Conta [FA04] )
+    :Sistema solicita confirmação de desativação;
+    if (Usuário confirma?) then (Sim)
+      :Sistema desativa conta, encerra sessão e confirma;
+    else (Não [FA13])
+      :Sistema descarta alteração e mantém conta ativa;
+    endif
+    stop
+
+  case ( Excluir Conta [FA05] )
+    :Sistema solicita confirmação de exclusão;
+    if (Usuário confirma?) then (Sim)
+      :Sistema exclui conta conforme retenção e encerra sessão;
+    else (Não [FA13])
+      :Sistema descarta operação;
+    endif
+    stop
+  endswitch
+endif
+
+@enduml

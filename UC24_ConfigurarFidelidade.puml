@@ -1,0 +1,64 @@
+@startuml UC24_GerenciarHorariosDeFuncionamento
+
+title Especificação Textual de Caso de Uso
+
+note as UC24
+
+<b>UC24 - GERENCIAR HORÁRIOS DE FUNCIONAMENTO</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC24
+Nome: Gerenciar horários de funcionamento
+
+<b>2. OBJETIVO</b>
+
+Permitir que o gerente defina os dias da semana, horários de abertura e fechamento da hamburgueria, além de limites simultâneos de pedidos para abertura ou bloqueio automático da recepção de novos pedidos on-line.
+
+<b>3. ATORES</b>
+
+Atores:
+- Gerente (ator principal)
+
+<b>4. PRÉ-CONDIÇÕES</b>
+PRE01 - O sistema deve estar disponível.
+PRE02 - O gerente deve estar autenticado com perfil de Gerente.
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+POS01 - A grade de horários de funcionamento e limites de pedidos deve ser salva.
+POS02 - O sistema deve bloquear ou liberar automaticamente a realização de novos pedidos on-line (UC06) conforme os parâmetros ativos.
+
+<b>Em caso de falha:</b>
+POS03 - Os horários de funcionamento não devem ser alterados.
+POS04 - O sistema deve informar o motivo da falha ao gerente.
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC24_GerenciarHorariosDeFuncionamento.svg DiagramaAtividade_UC24_GerenciarHorariosDeFuncionamento]]
+
+<b>7. REGRAS DE NEGÓCIO</b>
+RN01 - Apenas usuários com perfil Gerente podem configurar os horários e limites de recepção de pedidos.
+RN02 - Fora do horário de funcionamento ou ao atingir o limite máximo de pedidos simultâneos, a plataforma on-line deve impedir a finalização de compras (UC06).
+RN03 - O gerente pode realizar o encerramento manual de emergência da recepção de pedidos a qualquer momento.
+
+<b>8. REQUISITOS RELACIONADOS</b>
+AR = Análise e Refinamento de Requisitos.
+R2 = Documento de Requisitos 2.0.
+AR-RF18.6 - Configuração de dias, horários e limites de atendimento.
+R2-RF08.7 - Controle de abertura, fecho e capacidade de atendimento.
+
+<b>9. PROTÓTIPO</b>
+
+Protótipo: Tela de gestão de funcionamento com grade semanal de horários (abertura/fechamento),
+campo de limite de pedidos simultâneos, chave para Encerramento de Emergência e botão Salvar Horários.
+
+<b>10. OBSERVAÇÕES</b>
+
+- A verificação dos horários configurados aqui é consultada diretamente no fluxo de finalização do pedido on-line (UC06).
+
+end note
+
+@enduml

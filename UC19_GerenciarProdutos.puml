@@ -1,0 +1,64 @@
+@startuml UC19_GerenciarInsumos
+
+title Especificação Textual de Caso de Uso
+
+note as UC19
+
+<b>UC19 - GERENCIAR INSUMOS</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC19
+Nome: Gerenciar insumos
+
+<b>2. OBJETIVO</b>
+
+Permitir que o gerente cadastre, consulte, altere e desative os insumos e matérias-primas utilizados na produção da hamburgueria (ex: pães, carnes, queijos, molhos e embalagens), definindo unidades de medida e valores base.
+
+<b>3. ATORES</b>
+
+Atores:
+- Gerente (ator principal)
+
+<b>4. PRÉ-CONDIÇÕES</b>
+PRE01 - O sistema deve estar disponível.
+PRE02 - O gerente deve estar autenticado com perfil de Gerente.
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+POS01 - O insumo deve ser cadastrado ou atualizado no catálogo de matérias-primas.
+POS02 - Os dados do insumo ficam disponíveis para composição de produtos (UC18) e controle de estoque (UC20).
+
+<b>Em caso de falha:</b>
+POS03 - O cadastro de insumos não deve ser alterado.
+POS04 - O sistema deve informar o motivo da falha ao gerente.
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC19_GerenciarInsumos.svg DiagramaAtividade_UC19_GerenciarInsumos]]
+
+<b>7. REGRAS DE NEGÓCIO</b>
+RN01 - Apenas usuários com perfil Gerente podem gerenciar o cadastro de insumos.
+RN02 - Cada insumo deve ter uma unidade de medida padronizada (ex: kg, unidade, litro, grama).
+RN03 - Não é permitida a exclusão física de insumos que possuam histórico de movimentação no estoque ou receitas associadas.
+
+<b>8. REQUISITOS RELACIONADOS</b>
+AR = Análise e Refinamento de Requisitos.
+R2 = Documento de Requisitos 2.0.
+AR-RF17.1 a AR-RF17.3 - Cadastro e gestão de insumos.
+R2-RF08.3 - Definição de matérias-primas e unidades de medida.
+
+<b>9. PROTÓTIPO</b>
+
+Protótipo: Tela de gestão de insumos com tabela de matérias-primas, unidade de medida, custo médio,
+status (Ativo/Inativo) e botões Novo Insumo, Editar e Desativar.
+
+<b>10. OBSERVAÇÕES</b>
+
+- Os insumos cadastrados aqui servem de base direta para as fichas técnicas dos produtos (UC18) e movimentações do estoque (UC20).
+
+end note
+
+@enduml

@@ -1,0 +1,64 @@
+@startuml UC18_GerenciarProdutos
+
+title Especificação Textual de Caso de Uso
+
+note as UC18
+
+<b>UC18 - GERENCIAR PRODUTOS</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC18
+Nome: Gerenciar produtos
+
+<b>2. OBJETIVO</b>
+
+Permitir que o gerente cadastre, consulte, altere, desative e organize os produtos do cardápio (hambúrgueres, acompanhamentos, bebidas e sobremesas), definindo preços, insumos e regras de personalização.
+
+<b>3. ATORES</b>
+
+Atores:
+- Gerente (ator principal)
+
+<b>4. PRÉ-CONDIÇÕES</b>
+PRE01 - O sistema deve estar disponível.
+PRE02 - O gerente deve estar autenticado com perfil de Gerente.
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+POS01 - O produto deve ser cadastrado ou atualizado no catálogo.
+POS02 - As alterações de disponibilidade e preço devem ser refletidas no cardápio on-line e presencial.
+
+<b>Em caso de falha:</b>
+POS03 - O catálogo de produtos não deve ser alterado.
+POS04 - O sistema deve informar o motivo da falha ao gerente.
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC18_GerenciarProdutos.svg DiagramaAtividade_UC18_GerenciarProdutos]]
+
+<b>7. REGRAS DE NEGÓCIO</b>
+RN01 - Apenas usuários com perfil Gerente podem cadastrar ou alterar produtos.
+RN02 - Todo produto deve estar associado a uma categoria válida.
+RN03 - A desativação de um produto remove o item da exibição no cardápio, mantendo o histórico de pedidos anteriores.
+
+<b>8. REQUISITOS RELACIONADOS</b>
+AR = Análise e Refinamento de Requisitos.
+R2 = Documento de Requisitos 2.0.
+AR-RF16.1 a AR-RF16.5 - Cadastro e gestão de produtos do cardápio.
+R2-RF08.2 - Gestão do cardápio e preços.
+
+<b>9. PROTÓTIPO</b>
+
+Protótipo: Tela de gestão de produtos com tabela de itens, fotos, preços, status de disponibilidade (Ativo/Inativo),
+botões Novo Produto, Editar e Desativar.
+
+<b>10. OBSERVAÇÕES</b>
+
+- A associação de insumos a cada produto é utilizada para a baixa automática no estoque (UC20).
+
+end note
+
+@enduml

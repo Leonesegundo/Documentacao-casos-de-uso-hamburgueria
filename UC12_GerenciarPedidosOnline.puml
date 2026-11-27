@@ -1,0 +1,67 @@
+@startuml UC12_GerenciarPedidos
+
+title Especificação Textual de Caso de Uso
+
+note as UC12
+
+<b>UC12 - GERENCIAR PEDIDOS</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC12
+Nome: Gerenciar pedidos
+
+<b>2. OBJETIVO</b>
+
+Permitir que o atendente e o gerente visualizem, aceitem, recusem,
+alterem o status e acompanhem a fila de produção e entrega de todos os pedidos.
+
+<b>3. ATORES</b>
+
+Atores:
+- Atendente (ator principal)
+- Atendente on-line e Atendente presencial (por especialização)
+- Gerente (acesso total herdado/sobreposto)
+
+<b>4. PRÉ-CONDIÇÕES</b>
+PRE01 - O sistema deve estar disponível.
+PRE02 - O operador deve estar autenticado com perfil autorizado.
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+POS01 - O status do pedido deve ser atualizado no sistema.
+POS02 - O cliente deve ser notificado sobre mudanças de status nos pedidos on-line.
+
+<b>Em caso de falha:</b>
+POS03 - O status do pedido deve ser mantido sem alterações.
+POS04 - O sistema deve informar o motivo da falha ao operador.
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC12_GerenciarPedidos.svg DiagramaAtividade_UC12_GerenciarPedidos]]
+
+<b>7. REGRAS DE NEGÓCIO</b>
+RN01 - Apenas usuários com perfil Atendente ou Gerente podem gerenciar pedidos.
+RN02 - Transições de status devem seguir a ordem cronológica do atendimento.
+RN03 - Recusa de pedidos deve conter justificativa registrada no sistema.
+
+<b>8. REQUISITOS RELACIONADOS</b>
+AR = Análise e Refinamento de Requisitos.
+R2 = Documento de Requisitos 2.0.
+AR-RF11.1 a AR-RF11.5 - Gestão de pedidos e painel de atendimento.
+R2-RF05.1 a R2-RF05.3 - Controle de status dos pedidos.
+
+<b>9. PROTÓTIPO</b>
+
+Protótipo: Painel de gestão de pedidos em formato Kanban/Tabela com colunas de status,
+botões de ação (Aceitar, Recusar, Avançar Status) e filtro por canal de venda.
+
+<b>10. OBSERVAÇÕES</b>
+
+- Pedidos de balcão e iFood também são consolidados neste painel de gestão.
+
+end note
+
+@enduml

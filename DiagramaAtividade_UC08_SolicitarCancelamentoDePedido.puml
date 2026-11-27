@@ -1,0 +1,42 @@
+@startuml DiagramaAtividade_UC08_SolicitarCancelamentoDePedido
+
+title Diagrama de Atividades - UC08: Solicitar Cancelamento de Pedido
+
+start
+:Cliente solicita o cancelamento de um pedido;
+
+if (Cliente está autenticado?) then (Não [FE01])
+  :Sistema direciona para UC02 (Efetuar Login);
+  stop
+else (Sim [FP01])
+  :Sistema lista os pedidos em andamento elegíveis;
+  
+  if (Pedido é elegível para cancelamento?) then (Não [FE02])
+    :Sistema informa que o pedido não permite solicitação de cancelamento;
+    stop
+  else (Sim)
+    :Cliente seleciona o pedido;
+    :Sistema apresenta condições de cancelamento e alerta sobre possível taxa de preparo;
+    
+    if (Cliente confirma solicitação?) then (Não [FA01])
+      :Sistema desiste da operação e mantém o pedido sem alterações;
+      stop
+    else (Sim)
+      if (Política dispensa análise para este status? [FA02]) then (Sim)
+        :Sistema cancela diretamente o pedido e notifica o cliente;
+        stop
+      else (Requer Análise)
+        if (Registrar solicitação no sistema) then (Sucesso)
+          :Sistema notifica Atendente On-line e emite alerta ao Gerente;
+          :Sistema informa ao cliente que a solicitação aguarda análise (UC13);
+          stop
+        else (Falha de registro [FE03])
+          :Sistema informa que a solicitação não foi concluída e mantém status atual;
+          stop
+        endif
+      endif
+    endif
+  endif
+endif
+
+@enduml

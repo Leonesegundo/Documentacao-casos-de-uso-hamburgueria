@@ -1,0 +1,64 @@
+@startuml UC17_GerenciarUsuarios
+
+title Especificação Textual de Caso de Uso
+
+note as UC17
+
+<b>UC17 - GERENCIAR USUÁRIOS</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC17
+Nome: Gerenciar usuários
+
+<b>2. OBJETIVO</b>
+
+Permitir que o gerente cadastre, consulte, altere, desative e defina os perfis de acesso dos usuários internos do sistema (atendentes, cozinheiros, entregadores, caixas e outros gerentes).
+
+<b>3. ATORES</b>
+
+Atores:
+- Gerente (ator principal)
+
+<b>4. PRÉ-CONDIÇÕES</b>
+PRE01 - O sistema deve estar disponível.
+PRE02 - O gerente deve estar autenticado com perfil de Gerente.
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+POS01 - A conta do usuário interno deve ser criada ou atualizada conforme a operação.
+POS02 - O perfil e permissões de acesso do usuário devem ser atualizados.
+
+<b>Em caso de falha:</b>
+POS03 - Os dados dos usuários internos não devem ser alterados.
+POS04 - O sistema deve informar o motivo da falha ao gerente.
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC17_GerenciarUsuarios.svg DiagramaAtividade_UC17_GerenciarUsuarios]]
+
+<b>7. REGRAS DE NEGÓCIO</b>
+RN01 - Apenas usuários com perfil Gerente podem gerenciar usuários internos e atribuição de perfis.
+RN02 - O e-mail de usuários internos deve ser único no sistema.
+RN03 - A desativação de um usuário interno impede imediatamente o seu início de sessão no sistema.
+
+<b>8. REQUISITOS RELACIONADOS</b>
+AR = Análise e Refinamento de Requisitos.
+R2 = Documento de Requisitos 2.0.
+AR-RF15.1 a AR-RF15.8 - Gestão de usuários internos e permissões.
+R2-RF08.1 - Cadastro e permissões de colaboradores.
+
+<b>9. PROTÓTIPO</b>
+
+Protótipo: Tela de gestão de usuários com lista de colaboradores, filtro por perfil, botões para Novo Colaborador,
+Editar, Alterar Perfil e Desativar.
+
+<b>10. OBSERVAÇÕES</b>
+
+- Contas de Clientes não são cadastradas por este caso de uso (são geradas via UC01).
+
+end note
+
+@enduml

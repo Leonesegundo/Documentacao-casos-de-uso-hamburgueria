@@ -1,0 +1,38 @@
+@startuml DiagramaAtividade_UC25_GerenciarCardapioOnline
+
+title Diagrama de Atividades - UC25: Gerenciar Cardápio On-line
+
+start
+:Gerente solicita acesso à gestão da exibição do cardápio digital;
+
+if (Usuário é Gerente autenticado?) then (Não [FE01])
+  :Sistema nega acesso e informa perfil não autorizado;
+  stop
+else (Sim [FP01])
+  :Sistema exibe a estrutura atual do cardápio on-line por categorias e produtos;
+  
+  switch (Qual operação o Gerente deseja realizar?)
+  case ( Reordenar Categorias ou Produtos [FA01] )
+    :Gerente ajusta a sequência de exibição das categorias e itens no cardápio;
+    :Sistema atualiza a ordem de apresentação para os clientes;
+    :Sistema confirma a reorganização;
+    stop
+
+  case ( Definir Produtos em Destaque [FA02] )
+    :Gerente seleciona produto ativo e marca como "Destaque do Dia" ou "Mais Pedido";
+    if (Produto está ativo no cadastro geral? [FE02]) then (Não)
+      :Sistema alerta que produtos inativos não podem ser destacados;
+    else (Sim)
+      :Sistema inclui a tag de destaque no produto e atualiza a home do cardápio;
+      :Sistema confirma a alteração;
+    endif
+    stop
+
+  case ( Ocultar / Exibir Categoria Inteira [FA03] )
+    :Gerente altera o status de exibição de uma categoria completa (ex: Sobremesas);
+    :Sistema atualiza a visibilidade da categoria no cardápio digital;
+    stop
+  endswitch
+endif
+
+@enduml

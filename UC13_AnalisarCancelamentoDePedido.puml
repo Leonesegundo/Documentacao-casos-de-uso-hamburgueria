@@ -1,0 +1,68 @@
+@startuml UC13_AnalisarCancelamentoDePedido
+
+title Especificação Textual de Caso de Uso
+
+note as UC13
+
+<b>UC13 - ANALISAR CANCELAMENTO DE PEDIDO</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC13
+Nome: Analisar cancelamento de pedido
+
+<b>2. OBJETIVO</b>
+
+Permitir que o atendente on-line e o gerente analisem as solicitações de cancelamento enviadas pelos clientes, decidindo pela aprovação ou recusa e aplicando as regras de estorno e taxas.
+
+<b>3. ATORES</b>
+
+Atores:
+- Atendente on-line (ator principal)
+- Gerente (ator secundário / aprovação com taxa ou reembolso especial)
+
+<b>4. PRÉ-CONDIÇÕES</b>
+PRE01 - O sistema deve estar disponível.
+PRE02 - O operador deve estar autenticado com perfil autorizado.
+PRE03 - Deve existir ao menos uma solicitação de cancelamento pendente de análise (UC08).
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+POS01 - A decisão de cancelamento deve ser registrada no sistema.
+POS02 - O cliente deve ser notificado sobre a aprovação ou recusa.
+POS03 - O estorno ou aplicação de taxa deve ser processado conforme a decisão.
+
+<b>Em caso de falha:</b>
+POS04 - A solicitação deve permanecer pendente de análise.
+POS05 - O sistema deve informar o motivo da falha ao operador.
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC13_AnalisarCancelamentoDePedido.svg DiagramaAtividade_UC13_AnalisarCancelamentoDePedido]]
+
+<b>7. REGRAS DE NEGÓCIO</b>
+RN01 - Apenas Atendente On-line e Gerente podem analisar solicitações de cancelamento.
+RN02 - Se o preparo não foi iniciado, o cancelamento deve ser aprovado sem cobrança de taxas.
+RN03 - Se o preparo já foi iniciado em pedido pago antecipadamente, pode haver retenção da taxa configurada.
+RN04 - Ações de estorno financeiro em exceção requerem autorização do Gerente.
+
+<b>8. REQUISITOS RELACIONADOS</b>
+AR = Análise e Refinamento de Requisitos.
+R2 = Documento de Requisitos 2.0.
+AR-RF10.1 a AR-RF10.4 - Análise e decisão de cancelamento.
+R2-RF04.1 a R2-RF04.3 - Processamento de estornos e retenção de taxas.
+
+<b>9. PROTÓTIPO</b>
+
+Protótipo: Tela de solicitações de cancelamento com detalhes do pedido, tempo de preparo decorrido,
+botões de Aprovar, Aprovar com Taxa e Recusar, e campo para justificativa.
+
+<b>10. OBSERVAÇÕES</b>
+
+- A aprovação envia instrução direta à operadora financeira para realização do estorno quando aplicável.
+
+end note
+
+@enduml

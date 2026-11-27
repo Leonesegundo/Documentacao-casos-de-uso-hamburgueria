@@ -1,0 +1,53 @@
+@startuml DiagramaAtividade_UC15_GerenciarEntregas
+
+title Diagrama de Atividades - UC15: Gerenciar Entregas
+
+start
+:Entregador ou Gerente acede ao painel de entregas;
+
+if (Usuário possui perfil autorizado?) then (Não [FE01])
+  :Sistema nega acesso e informa perfil não autorizado;
+  stop
+else (Sim [FP01])
+  :Sistema busca pedidos prontos para entrega;
+  
+  if (Existem pedidos prontos para entrega?) then (Não [FE02])
+    :Sistema informa que não há entregas pendentes no momento;
+    stop
+  else (Sim)
+    :Sistema exibe lista de pedidos prontos com endereço e dados do cliente;
+    
+    switch (Ação do Operador)
+    case ( Aceitar/Iniciar Entrega [FA01] )
+      :Entregador seleciona o pedido e clica em Iniciar Entrega;
+      :Sistema altera o status do pedido para 'A Caminho';
+      :Sistema traça a rota no Google Maps e notifica o cliente (UC07);
+      
+      repeat
+        :Entregador realiza a deslocação até ao endereço do cliente;
+        :Entregador solicita a palavra-chave ao cliente;
+        :Entregador informa a palavra-chave no sistema;
+        
+        if (Validar palavra-chave) then (Incorreta [FE03])
+          :Sistema alerta palavra-chave inválida;
+        else (Correta)
+          :Sistema altera o status do pedido para 'Finalizado/Entregue';
+          :Sistema notifica a conclusão e regista o horário da entrega;
+          stop
+        endif
+      repeat while (Entregador tenta corrigir a palavra-chave)
+
+    case ( Atribuir Entregador Manualmente [FA02] )
+      :Gerente seleciona pedido e vincula a um entregador específico;
+      :Sistema atualiza a atribuição e notifica o entregador;
+      stop
+
+    case ( Reportar Problema na Entrega [FA03] )
+      :Entregador indica impossibilidade de entrega (ex: cliente ausente, endereço não encontrado);
+      :Sistema regista a ocorrência e notifica o atendente on-line (UC12);
+      stop
+    endswitch
+  endif
+endif
+
+@enduml

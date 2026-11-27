@@ -1,0 +1,41 @@
+@startuml DiagramaAtividade_UC01_CriarConta
+
+title Diagrama de Atividades - UC01: Criar Conta
+
+start
+if (Origem da Solicitação?) then (Carrinho de Compras [FA01])
+  :Usuário tenta finalizar pedido sem conta;
+  :Sistema preserva carrinho e direciona para cadastro;
+else (Acesso Direto)
+  :Usuário solicita criação de conta;
+endif
+
+:Sistema apresenta formulário de cadastro;
+
+repeat
+  :Usuário informa nome, e-mail, telefone, senha e confirmação;
+  
+  if (Deseja cancelar cadastro? [FA02]) then (Sim)
+    :Sistema descarta dados não salvos;
+    stop
+  else (Não)
+    :Usuário solicita a conclusão do cadastro;
+  endif
+
+  if (Validar dados informados) then (Inválidos [FE01])
+    :Sistema informa campos a serem corrigidos;
+  else if (E-mail já cadastrado? [FE02]) then (Sim)
+    :Sistema informa que e-mail já possui cadastro e sugere login;
+  else (Válidos)
+    if (Salvar conta no banco de dados) then (Sucesso [FP01])
+      :Sistema cria a conta com perfil Cliente;
+      :Sistema confirma cadastro e direciona para UC02 (Efetuar Login);
+      stop
+    else (Falha de comunicação/banco [FE03])
+      :Sistema informa que cadastro não foi concluído;
+      stop
+    endif
+  endif
+repeat while (Usuário tenta corrigir dados)
+
+@enduml

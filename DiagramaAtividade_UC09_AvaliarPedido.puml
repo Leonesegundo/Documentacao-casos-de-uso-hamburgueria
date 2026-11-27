@@ -1,0 +1,51 @@
+@startuml DiagramaAtividade_UC09_AvaliarPedido
+
+title Diagrama de Atividades - UC09: Avaliar Pedido
+
+start
+if (Origem da Solicitação?) then (Histórico de Pedidos [FA01])
+  :Cliente seleciona pedido concluído no histórico (UC10) e solicita avaliação;
+else (Acesso Direto)
+  :Cliente solicita avaliar um pedido;
+endif
+
+if (Cliente está autenticado?) then (Não [FE01])
+  :Sistema direciona para UC02 (Efetuar Login);
+  stop
+else (Sim [FP01])
+  :Sistema busca pedidos concluídos ainda não avaliados;
+  
+  if (Existem pedidos disponíveis?) then (Não [FE02])
+    :Sistema informa que não há pedidos disponíveis para avaliação;
+    stop
+  else (Sim)
+    :Sistema apresenta lista de pedidos concluídos sem avaliação;
+    :Cliente seleciona o pedido;
+    :Sistema exibe formulário com os critérios de velocidade, qualidade e integridade;
+    
+    repeat
+      :Cliente preenche notas dos critérios;
+      
+      if (Cliente solicita o cancelamento? [FA02]) then (Sim)
+        :Sistema descarta dados não salvos;
+        stop
+      else (Não)
+        :Cliente confirma o envio da avaliação;
+      endif
+
+      if (Validar preenchimento dos critérios) then (Incompleto [FE03])
+        :Sistema informa os critérios obrigatórios pendentes;
+      else (Completo)
+        if (Registrar avaliação no banco de dados) then (Sucesso)
+          :Sistema confirma registro e disponibiliza dados para relatórios gerenciais (UC26);
+          stop
+        else (Falha ao registrar [FE04])
+          :Sistema informa que a avaliação não foi concluída;
+          stop
+        endif
+      endif
+    repeat while (Cliente tenta redefinir a avaliação)
+  endif
+endif
+
+@enduml

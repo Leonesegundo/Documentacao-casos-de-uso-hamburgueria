@@ -1,0 +1,50 @@
+@startuml DiagramaAtividade_UC11_GerenciarFavoritos
+
+title Diagrama de Atividades - UC11: Gerenciar Favoritos
+
+start
+:Cliente solicita acesso à lista de favoritos;
+
+if (Cliente está autenticado?) then (Não [FE01])
+  :Sistema direciona para UC02 (Efetuar Login);
+  stop
+else (Sim [FP01])
+  :Sistema carrega lista de produtos e pedidos favoritos do cliente;
+  
+  switch (Qual operação o cliente deseja realizar?)
+  case ( Consultar Favoritos [FA01] )
+    :Sistema apresenta produtos e pedidos favoritados;
+    stop
+
+  case ( Adicionar Produto/Pedido aos Favoritos [FA02] )
+    :Cliente solicita favoritar um produto (do cardápio) ou pedido (do histórico UC10);
+    if (Item já está nos favoritos? [FE02]) then (Sim)
+      :Sistema informa que o item já pertence aos favoritos;
+    else (Não)
+      if (Salvar item nos favoritos) then (Sucesso)
+        :Sistema adiciona item à lista e confirma a operação;
+      else (Falha ao salvar [FE03])
+        :Sistema informa que não foi possível favoritar o item;
+      endif
+    endif
+    stop
+
+  case ( Remover dos Favoritos [FA03] )
+    :Cliente seleciona item favoritado e solicita remoção;
+    :Sistema remove o item da lista de favoritos;
+    :Sistema exibe confirmação e atualiza a exibição;
+    stop
+
+  case ( Adicionar Favorito ao Carrinho [FA04] )
+    :Cliente seleciona produto ou pedido favoritado e solicita envio ao carrinho;
+    if (Verificar disponibilidade atual dos produtos) then (Indisponível [FE04])
+      :Sistema alerta que um ou mais itens não estão disponíveis no momento;
+    else (Disponível)
+      :Sistema adiciona itens ao carrinho de compras (UC05);
+      :Sistema direciona cliente para o carrinho;
+    endif
+    stop
+  endswitch
+endif
+
+@enduml

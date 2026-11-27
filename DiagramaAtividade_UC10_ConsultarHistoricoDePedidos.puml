@@ -1,0 +1,41 @@
+@startuml DiagramaAtividade_UC10_ConsultarHistoricoDePedidos
+
+title Diagrama de Atividades - UC10: Consultar Histórico de Pedidos
+
+start
+:Cliente solicita consulta do histórico de pedidos;
+
+if (Cliente está autenticado?) then (Não [FE01])
+  :Sistema direciona para UC02 (Efetuar Login);
+  stop
+else (Sim [FP01])
+  if (Carregar lista de pedidos do cliente) then (Falha ao carregar [FE03])
+    :Sistema informa falha na consulta e permite tentar novamente;
+    stop
+  else (Sucesso)
+    if (Existem pedidos vinculados à conta?) then (Não [FE02])
+      :Sistema informa que o cliente ainda não realizou pedidos;
+      stop
+    else (Sim)
+      :Sistema apresenta lista cronológica com data, valor e status;
+      :Cliente seleciona um pedido;
+      :Sistema apresenta detalhes do pedido (itens, valores, recebimento e pagamento);
+      
+      switch (Ação opcional no detalhe do pedido)
+      case ( Favoritar Pedido [FA01] )
+        :Cliente solicita favoritar o pedido;
+        :Sistema direciona para o caso de uso UC11 (Gerenciar Favoritos);
+        stop
+      case ( Avaliar Pedido [FA02] )
+        :Cliente solicita avaliar pedido concluído;
+        :Sistema direciona para o caso de uso UC09 (Avaliar Pedido);
+        stop
+      case ( Nenhuma ação )
+        :Caso de uso encerrado sem alterar dados;
+        stop
+      endswitch
+    endif
+  endif
+endif
+
+@enduml

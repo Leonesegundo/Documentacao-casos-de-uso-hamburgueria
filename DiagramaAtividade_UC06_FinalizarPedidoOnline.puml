@@ -1,0 +1,43 @@
+@startuml DiagramaAtividade_UC06_FinalizarPedidoOnline
+
+title Diagrama de Atividades - UC06: Finalizar Pedido On-line
+
+start
+:Cliente solicita a finalização do pedido;
+
+if (Verificar autenticação e funcionamento do estabelecimento) then (Não Autenticado [FE01])
+  :Sistema direciona para UC02/UC01 preservando carrinho;
+  stop
+else if (Estabelecimento fechado ou no limite [FE02]) then (Sim)
+  :Sistema informa indisponibilidade do recebimento e preserva carrinho;
+  stop
+else (Ok [FP01])
+  :Sistema exibe resumo do pedido e modalidades de recebimento;
+  
+  if (Modalidade escolhida?) then (Retirada no local [FA01])
+    :Sistema informa tempo estimado de preparo;
+  else (Entrega em endereço)
+    :Cliente escolhe ou cadastra endereço [FA02];
+    :Sistema verifica se endereço está na área atendida;
+    if (Endereço atendido?) then (Não [FE03])
+      :Sistema informa que o pedido não pode ser entregue no local;
+      stop
+    else (Sim)
+      :Sistema calcula frete e tempo estimado de entrega;
+    endif
+  endif
+
+  :Cliente seleciona forma de pagamento (Cartão / PIX) [FA03/FA04];
+  :Cliente confirma a compra;
+  
+  if (Processar pagamento junto à operadora financeira) then (Aprovado)
+    :Sistema registra pedido, gera palavra-chave e envia para aprovação;
+    :Sistema apresenta tela de confirmação com número e palavra-chave;
+    stop
+  else (Recusado [FE04/FE05] ou Falha de serviço [FE06])
+    :Sistema informa problema no pagamento e permite nova tentativa [FA05];
+    stop
+  endif
+endif
+
+@enduml

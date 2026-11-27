@@ -1,0 +1,77 @@
+@startuml UC04_RecuperarSenha
+
+title Especificação Textual de Caso de Uso
+
+note as UC04
+
+<b>UC04 - RECUPERAR SENHA</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC04
+Nome: Recuperar senha
+
+<b>2. OBJETIVO</b>
+
+Permitir que o usuário que não lembra a senha defina uma nova
+senha por meio de instruções enviadas ao e-mail da sua conta.
+
+<b>3. ATORES</b>
+
+Atores:
+- Usuário (ator principal)
+
+<b>4. PRÉ-CONDIÇÕES</b>
+PRE01 - O sistema deve estar disponível.
+PRE02 - O usuário deve possuir uma conta cadastrada com e-mail.
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+POS01 - A nova senha deve ser registrada para a conta.
+POS02 - O link de recuperação utilizado deve ser invalidado.
+POS03 - O usuário deve poder efetuar login com a nova senha.
+
+<b>Em caso de cancelamento ou falha:</b>
+POS04 - A senha atual da conta deve ser mantida.
+POS05 - O sistema deve informar o resultado sem revelar
+se o e-mail informado possui conta.
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC04_RecuperarSenha.svg DiagramaAtividade_UC04_RecuperarSenha]]
+
+<b>7. REGRAS DE NEGÓCIO</b>
+RN01 - O link de recuperação é temporário e de uso único.
+RN02 - O sistema não deve revelar se um e-mail possui conta.
+RN03 - A senha não deve ser exibida nem armazenada
+em formato legível.
+RN04 - Este caso de uso estende Efetuar login (UC02),
+sendo acionado a partir da tela de login.
+
+<b>8. REQUISITOS RELACIONADOS</b>
+AR = Análise e Refinamento de Requisitos.
+R2 = Documento de Requisitos 2.0.
+Não há requisito específico nos documentos de requisitos.
+O caso de uso decorre do diagrama (extend de Efetuar login)
+e do fluxo FA01 do modelo UC02.
+AR-RNF03 e R2-RNF02 - Segurança dos dados e das senhas.
+
+<b>9. PROTÓTIPO</b>
+
+Protótipo: Tela de recuperação com campo de e-mail e botão
+de envio; tela de nova senha com campos de senha e confirmação
+e botão de salvar.
+
+<b>10. OBSERVAÇÕES</b>
+
+- O tempo de validade do link de recuperação deve ser
+definido pela equipe.
+
+- A política de tentativas e de bloqueio de conta pode ser
+detalhada em um requisito específico de segurança.
+
+end note
+
+@enduml

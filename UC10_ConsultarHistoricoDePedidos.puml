@@ -1,0 +1,72 @@
+@startuml UC10_ConsultarHistoricoDePedidos
+
+title Especificação Textual de Caso de Uso
+
+note as UC10
+
+<b>UC10 - CONSULTAR HISTÓRICO DE PEDIDOS</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC10
+Nome: Consultar histórico de pedidos
+
+<b>2. OBJETIVO</b>
+
+Permitir que o cliente consulte os pedidos que já realizou
+e veja os detalhes de cada um.
+
+<b>3. ATORES</b>
+
+Atores:
+- Cliente (ator principal)
+
+<b>4. PRÉ-CONDIÇÕES</b>
+PRE01 - O sistema deve estar disponível.
+PRE02 - O cliente deve estar autenticado.
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+POS01 - O sistema deve apresentar os pedidos vinculados
+à conta do cliente.
+POS02 - O histórico não deve ser alterado por esta consulta.
+
+<b>Em caso de falha:</b>
+POS03 - O sistema deve informar o motivo da falha ao cliente.
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC10_ConsultarHistoricoDePedidos.svg DiagramaAtividade_UC10_ConsultarHistoricoDePedidos]]
+
+<b>7. REGRAS DE NEGÓCIO</b>
+RN01 - O cliente só pode consultar os próprios pedidos.
+RN02 - O histórico apresenta os pedidos vinculados à conta
+do cliente.
+RN03 - A consulta não altera os dados dos pedidos.
+
+<b>8. REQUISITOS RELACIONADOS</b>
+AR = Análise e Refinamento de Requisitos.
+R2 = Documento de Requisitos 2.0.
+AR-RF08.1 - Disponibilizar o histórico de pedidos.
+AR-RF09 - Favoritar produtos ou pedidos.
+AR-RF07 e R2-RF07.4 - Avaliação do pedido.
+
+<b>9. PROTÓTIPO</b>
+
+Protótipo: Tela com a lista de pedidos (data, valor e status)
+e tela de detalhe do pedido com os itens, os valores
+e os botões Favoritar e Avaliar.
+
+<b>10. OBSERVAÇÕES</b>
+
+- Pedidos feitos por outros canais, como balcão e iFood, não
+estão vinculados à conta do cliente nesta versão dos requisitos.
+
+- Filtros por período ou por status podem ser incluídos
+em uma versão futura.
+
+end note
+
+@enduml

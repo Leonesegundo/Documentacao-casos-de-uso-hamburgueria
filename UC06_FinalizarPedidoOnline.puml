@@ -1,0 +1,100 @@
+@startuml UC06_FinalizarPedidoOnline
+
+title Especificação Textual de Caso de Uso
+
+note as UC06
+
+<b>UC06 - FINALIZAR PEDIDO ON-LINE</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC06
+Nome: Finalizar pedido on-line
+
+<b>2. OBJETIVO</b>
+
+Permitir que o cliente conclua a compra do carrinho, escolhendo
+a forma de recebimento, verificando a área de entrega e
+realizando o pagamento.
+
+<b>3. ATORES</b>
+
+Atores:
+- Cliente (ator principal)
+- Agente virtual (ator secundário, verificação da área de
+entrega e informação do tempo de entrega)
+- Operadora financeira (ator secundário, processamento
+e validação do pagamento)
+
+<b>4. PRÉ-CONDIÇÕES</b>
+PRE01 - O sistema deve estar disponível.
+PRE02 - O cliente deve estar cadastrado e autenticado.
+PRE03 - O carrinho deve conter ao menos um item.
+PRE04 - O recebimento de pedidos on-line deve estar aberto,
+conforme os dias, os horários e o limite de pedidos simultâneos.
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+POS01 - O pedido deve ser registrado e encaminhado para aprovação.
+POS02 - O sistema deve gerar a palavra-chave do pedido.
+POS03 - O pagamento deve ser registrado conforme a forma escolhida.
+POS04 - O sistema deve apresentar a confirmação do pedido.
+
+<b>Em caso de cancelamento ou falha:</b>
+POS05 - O pedido não deve ser registrado e o carrinho
+deve ser preservado.
+POS06 - O sistema deve informar o motivo da falha ao cliente.
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC06_FinalizarPedidoOnline.svg DiagramaAtividade_UC06_FinalizarPedidoOnline]]
+
+<b>7. REGRAS DE NEGÓCIO</b>
+RN01 - O cliente deve estar cadastrado e autenticado para
+concluir a compra on-line.
+RN02 - Pedidos de entrega só são aceitos quando o endereço
+estiver dentro da área atendida.
+RN03 - As formas de pagamento on-line são PIX, cartão de crédito
+e cartão de débito. Não há pagamento em dinheiro on-line.
+RN04 - O recebimento de pedidos respeita os dias, os horários
+e o limite de pedidos simultâneos configurados.
+RN05 - O pedido só é registrado após a confirmação do pagamento
+antecipado ou do registro da forma de pagamento posterior.
+RN06 - A palavra-chave é gerada na confirmação do pedido.
+RN07 - Cancelamentos após o início do preparo de pedidos pagos
+antecipadamente podem gerar taxa (caso de uso UC08).
+
+<b>8. REQUISITOS RELACIONADOS</b>
+AR = Análise e Refinamento de Requisitos.
+R2 = Documento de Requisitos 2.0.
+AR-RF01.4 a AR-RF01.7 e AR-RF04 - Entrega, pagamento
+e área de entrega.
+AR-RF06.1 e R2-RF01.7 - Palavra-chave do pedido.
+R2-RF01.5 e R2-RF01.6 - Endereço, frete e tempo estimado.
+AR-RN01, AR-RN03, AR-RN08, AR-RN09, R2-RN01, R2-RN02, R2-RN03.
+AR-RA03 e AR-RA04 - Falhas de pagamento e de integrações.
+
+<b>9. PROTÓTIPO</b>
+
+Protótipo: Tela de finalização com o resumo do pedido, escolha
+entre entrega e retirada, seleção ou cadastro de endereço, frete
+e tempo estimado, formas de pagamento (PIX e cartão) e botão
+de concluir compra. Tela de confirmação com número do pedido
+e palavra-chave.
+
+<b>10. OBSERVAÇÕES</b>
+
+- O significado de pagamento posterior deve ser confirmado
+com a hamburgueria (pagamento no recebimento do pedido).
+
+- O subdiagrama não prevê a seleção de retirada, que consta
+nos requisitos (AR-RF01.4) e foi tratada no FA01.
+
+- O tratamento detalhado de falhas de pagamento e de integrações
+é um requisito ausente (AR-RA03 e AR-RA04).
+
+end note
+
+@enduml

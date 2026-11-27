@@ -1,0 +1,38 @@
+@startuml DiagramaAtividade_UC26_VisualizarRelatoriosGerenciais
+
+title Diagrama de Atividades - UC26: Visualizar Relatórios Gerenciais
+
+start
+:Gerente solicita acesso ao Dashboard de Relatórios Gerenciais;
+
+if (Usuário é Gerente autenticado?) then (Não [FE01])
+  :Sistema nega acesso e informa perfil não autorizado;
+  stop
+else (Sim [FP01])
+  :Sistema carrega dashboard com indicadores gerais do mês atual (Faturamento, Pedidos, Avaliações);
+  
+  switch (Qual operação o Gerente deseja realizar?)
+  case ( Filtrar por Período / Categoria [FA01] )
+    :Gerente seleciona o intervalo de datas (diário, semanal, mensal) e filtros operacionais;
+    :Sistema processa os dados dos pedidos concluídos e recalcula os indicadores;
+    :Sistema exibe gráficos atualizados de faturamento e vendas por produto;
+    stop
+
+  case ( Consultar Relatório de Avaliações [FA02] )
+    :Gerente seleciona a aba de Desempenho e Avaliações (UC09);
+    :Sistema exibe médias de velocidade, qualidade e integridade com comentários de clientes;
+    stop
+
+  case ( Exportar Relatório [FA03] )
+    :Gerente seleciona o formato desejado (PDF ou CSV) e solicita exportação;
+    if (Gerar arquivo de relatório) then (Sucesso)
+      :Sistema realiza o download do arquivo de relatório formatado;
+      :Sistema confirma a exportação;
+    else (Falha na geração [FE02])
+      :Sistema informa erro na exportação e permite nova tentativa;
+    endif
+    stop
+  endswitch
+endif
+
+@enduml

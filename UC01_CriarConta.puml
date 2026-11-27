@@ -1,0 +1,83 @@
+@startuml UC01_CriarConta
+
+title Especificação Textual de Caso de Uso
+
+note as UC01
+
+<b>UC01 - CRIAR CONTA</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC01
+Nome: Criar conta
+
+<b>2. OBJETIVO</b>
+
+Permitir que uma pessoa se cadastre no sistema, tornando-se
+Cliente, para finalizar pedidos on-line e acessar seus dados.
+
+<b>3. ATORES</b>
+
+Atores:
+- Usuário (ator principal)
+
+<b>4. PRÉ-CONDIÇÕES</b>
+PRE01 - O sistema deve estar disponível.
+PRE02 - O usuário não deve estar autenticado.
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+POS01 - Uma conta com perfil Cliente deve ser criada.
+POS02 - O sistema deve apresentar a confirmação do cadastro.
+POS03 - O usuário deve poder efetuar login com a conta criada.
+
+<b>Em caso de cancelamento ou falha:</b>
+POS04 - Nenhuma conta deve ser criada.
+POS05 - O sistema deve informar o resultado sem expor
+dados sensíveis.
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC01_CriarConta.svg DiagramaAtividade_UC01_CriarConta]]
+
+<b>7. REGRAS DE NEGÓCIO</b>
+RN01 - O cliente pode consultar o cardápio e montar o carrinho
+sem cadastro, mas precisa estar cadastrado e autenticado
+para finalizar o pedido on-line.
+RN02 - O e-mail identifica a conta e não pode ser repetido.
+RN03 - A senha não deve ser exibida nem armazenada
+em formato legível.
+RN04 - A conta criada por este caso de uso recebe o perfil Cliente.
+Os perfis internos são cadastrados pelo Gerente
+(caso de uso Gerenciar usuários).
+RN05 - Os dados pessoais devem trafegar por conexão segura (HTTPS).
+
+<b>8. REQUISITOS RELACIONADOS</b>
+AR = Análise e Refinamento de Requisitos.
+R2 = Documento de Requisitos 2.0.
+AR-RN01 e R2-RN01 - Cadastro para concluir a compra on-line.
+AR-RF15.8 - Cadastro de usuários internos pelo Gerente.
+AR-RNF03 e R2-RNF02 - Segurança dos dados pessoais e das senhas.
+
+<b>9. PROTÓTIPO</b>
+
+Protótipo: Tela de cadastro com campos para nome, e-mail,
+telefone, senha e confirmação de senha, botão de concluir
+cadastro, botão de cancelar e link para a tela de login.
+
+<b>10. OBSERVAÇÕES</b>
+
+- O telefone é solicitado porque as notificações de status
+do pedido são enviadas por WhatsApp.
+
+- A política de senha e a verificação do e-mail podem ser
+detalhadas em um requisito específico de segurança.
+
+- O caso de uso Gerenciar conta (UC03) também prevê o fluxo
+Cadastrar conta. Convém alinhar os dois para evitar duplicidade.
+
+end note
+
+@enduml

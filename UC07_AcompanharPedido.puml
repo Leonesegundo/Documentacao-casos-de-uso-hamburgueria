@@ -1,0 +1,80 @@
+@startuml UC07_AcompanharPedido
+
+title Especificação Textual de Caso de Uso
+
+note as UC07
+
+<b>UC07 - ACOMPANHAR PEDIDO</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC07
+Nome: Acompanhar pedido
+
+<b>2. OBJETIVO</b>
+
+Permitir que o cliente acompanhe a situação do pedido realizado,
+receba notificações a cada mudança de status e, nos pedidos de
+entrega, visualize a localização.
+
+<b>3. ATORES</b>
+
+Atores:
+- Cliente (ator principal)
+- WhatsApp (ator secundário, envio das notificações)
+- Google Maps (ator secundário, localização da entrega)
+
+<b>4. PRÉ-CONDIÇÕES</b>
+PRE01 - O sistema deve estar disponível.
+PRE02 - O cliente deve estar autenticado.
+PRE03 - O cliente deve possuir ao menos um pedido realizado.
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+POS01 - O sistema deve apresentar o status atual do pedido.
+POS02 - O status apresentado deve refletir o andamento do pedido.
+
+<b>Em caso de falha:</b>
+POS03 - O pedido não deve ser alterado.
+POS04 - O sistema deve informar o motivo da falha ao cliente.
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC07_AcompanharPedido.svg DiagramaAtividade_UC07_AcompanharPedido]]
+
+<b>7. REGRAS DE NEGÓCIO</b>
+RN01 - O status do pedido deve respeitar a sequência de estados
+definida para o processo de atendimento.
+RN02 - O status a caminho é aplicável somente a pedidos
+de entrega.
+RN03 - O cliente só pode acompanhar os próprios pedidos.
+RN04 - O cliente é notificado a cada mudança de status.
+RN05 - A localização só é apresentada enquanto o pedido
+estiver a caminho.
+
+<b>8. REQUISITOS RELACIONADOS</b>
+AR = Análise e Refinamento de Requisitos.
+R2 = Documento de Requisitos 2.0.
+AR-RF05.1 a AR-RF05.6 e AR-RN04.
+R2-RF02.1 a R2-RF02.4, R2-RN04 e R2-RN05.
+AR-RA04 e AR-RA06 - Falhas de integrações e transições de status.
+
+<b>9. PROTÓTIPO</b>
+
+Protótipo: Tela com a lista de pedidos em andamento e tela de
+detalhe com linha do tempo dos status, destaque para o status
+atual e botão para ver a localização nos pedidos de entrega.
+
+<b>10. OBSERVAÇÕES</b>
+
+- As condições de transição entre os status ainda não estão
+completamente definidas (AR-RA06).
+
+- O diagrama associa o Google Maps apenas ao caso de uso
+Gerenciar entregas. Convém avaliar a associação também aqui.
+
+end note
+
+@enduml

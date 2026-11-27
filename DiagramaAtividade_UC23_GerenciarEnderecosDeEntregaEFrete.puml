@@ -1,0 +1,47 @@
+@startuml DiagramaAtividade_UC23_GerenciarEnderecosDeEntregaEFrete
+
+title Diagrama de Atividades - UC23: Gerenciar Endereços de Entrega e Frete
+
+start
+:Gerente solicita acesso às configurações de entrega e frete;
+
+if (Usuário é Gerente autenticado?) then (Não [FE01])
+  :Sistema nega acesso e informa perfil não autorizado;
+  stop
+else (Sim [FP01])
+  :Sistema exibe zonas de atendimento ativas e tabela de taxas de frete;
+  
+  switch (Qual operação o Gerente deseja realizar?)
+  case ( Cadastrar / Alterar Zona de Atendimento [FA01] )
+    :Gerente delimita nova área de entrega (por raio de km, polígono no mapa ou bairros);
+    if (Validar delimitação da zona) then (Zona inválida ou sobreposta [FE02])
+      :Sistema exige ajuste no limite geográfico da zona;
+    else (Válida)
+      :Sistema salva a zona de entrega e atualiza a área de cobertura;
+      :Sistema confirma a alteração;
+    endif
+    stop
+
+  case ( Configurar Taxa de Frete por Região [FA02] )
+    :Gerente seleciona a zona e informa o valor do frete e o tempo estimado de entrega;
+    if (Valor do frete é válido? [FE03]) then (Não)
+      :Sistema exige valor maior ou igual a zero;
+    else (Sim)
+      :Sistema atualiza a tabela de frete da região;
+      :Sistema confirma a operação;
+    endif
+    stop
+
+  case ( Configurar Frete Grátis Condicional [FA03] )
+    :Gerente define valor mínimo de pedido para isenção da taxa de entrega;
+    :Sistema atualiza a regra promocional de frete;
+    stop
+
+  case ( Bloquear / Inativar Bairro ou Zona [FA04] )
+    :Gerente desativa temporariamente uma zona de entrega (ex: devido a intempéries ou alta demanda);
+    :Sistema atualiza a restrição e recusa novos pedidos para a área afetada (UC06);
+    stop
+  endswitch
+endif
+
+@enduml

@@ -1,0 +1,49 @@
+@startuml DiagramaAtividade_UC12_GerenciarPedidos
+
+title Diagrama de Atividades - UC12: Gerenciar Pedidos
+
+start
+:Atendente ou Gerente solicita acesso ao painel de gerenciamento de pedidos;
+
+if (Usuário possui perfil autorizado?) then (Não [FE01])
+  :Sistema nega acesso e informa perfil não autorizado;
+  stop
+else (Sim [FP01])
+  :Sistema carrega painel com pedidos agrupados por status e canal de venda;
+  
+  switch (Qual operação o operador deseja realizar?)
+  case ( Aceitar Pedido [FA01] )
+    :Operador seleciona pedido pendente e clica em Aceitar;
+    :Sistema altera status para 'Aprovado' e encaminha para produção;
+    :Sistema notifica cliente (se pedido on-line);
+    stop
+
+  case ( Recusar Pedido [FA02] )
+    :Operador seleciona pedido pendente e clica em Recusar;
+    :Operador informa motivo da recusa;
+    if (Motivo foi informado? [FE02]) then (Não)
+      :Sistema exige o preenchimento da justificativa;
+    else (Sim)
+      :Sistema altera status para 'Cancelado/Recusado' e registra justificativa;
+      :Sistema notifica cliente com a justificativa;
+    endif
+    stop
+
+  case ( Avançar Status do Pedido [FA03] )
+    :Operador seleciona pedido em andamento e solicita avanço de etapa;
+    if (Transição de status é válida? [FE03]) then (Não)
+      :Sistema informa que a transição de status não é permitida;
+    else (Sim)
+      :Sistema atualiza status do pedido (ex: 'Em Preparação', 'Pronto', 'A Caminho');
+      :Sistema notifica cliente sobre o novo status;
+    endif
+    stop
+
+  case ( Filtrar/Buscar Pedidos [FA04] )
+    :Operador aplica filtros por status, canal de venda ou período;
+    :Sistema atualiza exibição do painel conforme filtros;
+    stop
+  endswitch
+endif
+
+@enduml

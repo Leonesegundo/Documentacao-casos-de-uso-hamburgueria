@@ -1,0 +1,64 @@
+@startuml UC25_GerenciarCardapioOnline
+
+title Especificação Textual de Caso de Uso
+
+note as UC25
+
+<b>UC25 - GERENCIAR CARDÁPIO ON-LINE</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC25
+Nome: Gerenciar cardápio on-line
+
+<b>2. OBJETIVO</b>
+
+Permitir que o gerente organize a estrutura de apresentação do cardápio digital (categorias, ordem de exibição, destaques, promoções visíveis e indisponibilidade temporária de produtos).
+
+<b>3. ATORES</b>
+
+Atores:
+- Gerente (ator principal)
+
+<b>4. PRÉ-CONDIÇÕES</b>
+PRE01 - O sistema deve estar disponível.
+PRE02 - O gerente deve estar autenticado com perfil de Gerente.
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+POS01 - A estrutura e ordem de exibição do cardápio digital devem ser atualizadas.
+POS02 - As alterações ficam visíveis imediatamente para os clientes na interface web/mobile (UC05).
+
+<b>Em caso de falha:</b>
+POS03 - A ordenação e estrutura do cardápio on-line não devem ser alteradas.
+POS04 - O sistema deve informar o motivo da falha ao gerente.
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC25_GerenciarCardapioOnline.svg DiagramaAtividade_UC25_GerenciarCardapioOnline]]
+
+<b>7. REGRAS DE NEGÓCIO</b>
+RN01 - Apenas usuários com perfil Gerente podem alterar a organização do cardápio on-line.
+RN02 - Produtos inativos no cadastro geral (UC18) não podem ser destacados ou exibidos no cardápio digital.
+RN03 - A alteração na ordem das categorias é refletida em tempo real para os clientes.
+
+<b>8. REQUISITOS RELACIONADOS</b>
+AR = Análise e Refinamento de Requisitos.
+R2 = Documento de Requisitos 2.0.
+AR-RF18.7 - Gestão visual e layout do cardápio digital.
+R2-RF08.8 - Destaques, categorias e organização do cardápio.
+
+<b>9. PROTÓTIPO</b>
+
+Protótipo: Tela de gestão do cardápio digital com ordenação drag-and-drop de categorias e produtos,
+opção de marcar "Destaque do Dia" e botão Salvar Exibição.
+
+<b>10. OBSERVAÇÕES</b>
+
+- Este caso de uso foca na apresentação visual do cardápio, enquanto o UC18 foca no cadastro/ficha técnica dos produtos.
+
+end note
+
+@enduml

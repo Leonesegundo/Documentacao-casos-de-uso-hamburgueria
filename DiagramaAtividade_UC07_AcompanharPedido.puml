@@ -1,0 +1,45 @@
+@startuml DiagramaAtividade_UC07_AcompanharPedido
+
+title Diagrama de Atividades - UC07: Acompanhar Pedido
+
+start
+:Cliente solicita acompanhar seus pedidos;
+
+if (Cliente está autenticado?) then (Não [FE01])
+  :Sistema direciona para UC02 (Efetuar Login);
+  stop
+else (Sim [FP01])
+  :Sistema busca pedidos em andamento do cliente;
+  
+  if (Existem pedidos em andamento?) then (Não [FE02])
+    :Sistema informa que não há pedidos em andamento e oferece histórico (UC10);
+    stop
+  else (Sim)
+    :Sistema apresenta lista de pedidos em andamento;
+    :Cliente seleciona um pedido;
+    :Sistema exibe status atual do pedido (enviado, aprovado, em preparação, a caminho ou finalizado);
+    
+    fork
+      :Sistema atualiza o status conforme o pedido avança;
+    fork again
+      :Sistema identifica mudança de status e envia notificação via WhatsApp [FA01];
+      if (Falha no envio do WhatsApp? [FE03]) then (Sim)
+        :Sistema registra a falha e mantém o status visível na tela;
+      endif
+    fork again
+      if (Pedido é de entrega e status é 'a caminho'? [FA02]) then (Sim)
+        :Cliente solicita ver localização;
+        if (Carregar Google Maps) then (Sucesso)
+          :Sistema exibe localização em tempo real da entrega;
+        else (Indisponível [FE04])
+          :Sistema informa indisponibilidade da localização;
+        endif
+      else (Retirada no local [FA03])
+        :Sistema exibe status sem a opção 'a caminho';
+      endif
+    end fork
+    stop
+  endif
+endif
+
+@enduml

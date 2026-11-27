@@ -1,0 +1,47 @@
+@startuml DiagramaAtividade_UC18_GerenciarProdutos
+
+title Diagrama de Atividades - UC18: Gerenciar Produtos
+
+start
+:Gerente solicita acesso ao gerenciamento de produtos;
+
+if (Usuário é Gerente autenticado?) then (Não [FE01])
+  :Sistema nega acesso e informa perfil não autorizado;
+  stop
+else (Sim [FP01])
+  :Sistema carrega lista de produtos com categoria, preço e status;
+  
+  switch (Qual operação o Gerente deseja realizar?)
+  case ( Cadastrar Novo Produto [FA01] )
+    :Gerente informa nome, categoria, preço, descrição, imagem e limite de adicionais;
+    :Gerente vincula insumos necessários à receita do produto;
+    if (Validar dados do produto) then (Preço inválido [FE02] ou Nome duplicado [FE03])
+      :Sistema exige correção dos dados;
+    else (Válidos)
+      :Sistema cadastra o produto e disponibiliza no cardápio;
+      :Sistema confirma o cadastro;
+    endif
+    stop
+
+  case ( Alterar Produto [FA02] )
+    :Gerente seleciona o produto e altera informações ou preços;
+    :Sistema valida e atualiza os dados do produto no catálogo;
+    stop
+
+  case ( Alterar Disponibilidade / Pausar Item [FA03] )
+    :Gerente altera o status de disponibilidade do produto (Ativo/Inativo);
+    :Sistema atualiza exibição no cardápio em tempo real;
+    stop
+
+  case ( Excluir / Desativar Produto [FA04] )
+    :Gerente solicita remoção do produto;
+    :Sistema solicita confirmação da operação;
+    if (Gerente confirma?) then (Sim)
+      :Sistema desativa o produto preservando o histórico de vendas;
+      :Sistema confirma a desativação;
+    endif
+    stop
+  endswitch
+endif
+
+@enduml

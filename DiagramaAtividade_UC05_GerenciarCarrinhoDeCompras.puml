@@ -1,0 +1,68 @@
+@startuml DiagramaAtividade_UC05_GerenciarCarrinhoDeCompras
+
+title Diagrama de Atividades - UC05: Gerenciar Carrinho de Compras
+
+start
+:Cliente solicita acesso ao carrinho de compras;
+:Sistema exibe itens, quantidades, personalizações e total;
+
+switch (Ação selecionada pelo Cliente?)
+case ( Consultar Item [FA01] )
+  :Sistema detalha insumos, personalizações e observações do item;
+  stop
+
+case ( Alterar Quantidade [FA02] )
+  :Cliente informa nova quantidade;
+  if (Validar quantidade e estoque) then (Válido)
+    :Sistema atualiza item e recalculou total;
+  else (Inválido [FE06] ou Indisponível [FE02])
+    :Sistema exibe erro e mantém carrinho anterior;
+  endif
+  stop
+
+case ( Excluir Item [FA03] )
+  :Cliente solicita exclusão e confirma;
+  :Sistema remove o item e recalcula total;
+  stop
+
+case ( Personalizar Item [FA06] )
+  :Sistema apresenta opções de adicionais e remoções;
+  :Cliente faz as escolhas e registra observações;
+  if (Quantidade de adicionais <= limite?) then (Sim)
+    :Sistema valida escolhas e ajusta valor do item;
+  else (Não [FE01])
+    :Sistema alerta limite de adicionais excedido;
+  endif
+  stop
+
+case ( Aplicar Cupom [FA04] )
+  if (Cliente está autenticado? [FE05]) then (Não)
+    :Sistema direciona para UC02 (Efetuar Login);
+    stop
+  else (Sim)
+    :Cliente informa código do cupom;
+    if (Cupom válido e regras atendidas?) then (Sim)
+      :Sistema aplica o desconto ao total do carrinho;
+    else (Não [FE03])
+      :Sistema informa motivo da recusa do cupom;
+    endif
+    stop
+  endif
+
+case ( Aplicar Pontos de Fidelidade [FA05] )
+  if (Cliente está autenticado? [FE05]) then (Não)
+    :Sistema direciona para UC02 (Efetuar Login);
+    stop
+  else (Sim)
+    :Sistema exibe saldo e condições de pontos;
+    :Cliente informa pontos a resgatar;
+    if (Saldo suficiente e atende regras?) then (Sim)
+      :Sistema aplica desconto de fidelidade no total;
+    else (Não [FE04])
+      :Sistema informa pontos insuficientes ou fora da regra;
+    endif
+    stop
+  endif
+endswitch
+
+@enduml

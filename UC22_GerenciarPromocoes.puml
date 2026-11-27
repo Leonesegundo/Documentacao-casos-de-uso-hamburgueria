@@ -1,0 +1,64 @@
+@startuml UC22_GerenciarProgramaDeFidelidade
+
+title Especificação Textual de Caso de Uso
+
+note as UC22
+
+<b>UC22 - GERENCIAR PROGRAMA DE FIDELIDADE</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC22
+Nome: Gerenciar programa de fidelidade
+
+<b>2. OBJETIVO</b>
+
+Permitir que o gerente configure as regras de acúmulo de pontos, saldo do cartão fidelidade, bonificações, selos e regras de resgate de prêmios/descontos pelos clientes.
+
+<b>3. ATORES</b>
+
+Atores:
+- Gerente (ator principal)
+
+<b>4. PRÉ-CONDIÇÕES</b>
+PRE01 - O sistema deve estar disponível.
+PRE02 - O gerente deve estar autenticado com perfil de Gerente.
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+POS01 - As regras do programa de fidelidade devem ser atualizadas no sistema.
+POS02 - As novas regras de acúmulo e resgate entram em vigor para as compras dos clientes (UC05).
+
+<b>Em caso de falha:</b>
+POS03 - As regras do programa de fidelidade não devem ser alteradas.
+POS04 - O sistema deve informar o motivo da falha ao gerente.
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC22_GerenciarProgramaDeFidelidade.svg DiagramaAtividade_UC22_GerenciarProgramaDeFidelidade]]
+
+<b>7. REGRAS DE NEGÓCIO</b>
+RN01 - Apenas usuários com perfil Gerente podem alterar a pontuação e os critérios do programa de fidelidade.
+RN02 - Os pontos são acumulados automaticamente após a conclusão/finalização do pedido.
+RN03 - A alteração das regras de fidelidade não afeta retroativamente o saldo de pontos já acumulado pelos clientes.
+
+<b>8. REQUISITOS RELACIONADOS</b>
+AR = Análise e Refinamento de Requisitos.
+R2 = Documento de Requisitos 2.0.
+AR-RF18.4 - Parâmetros e regras do programa de fidelidade.
+R2-RF08.5 - Regras de pontuação e resgate.
+
+<b>9. PROTÓTIPO</b>
+
+Protótipo: Tela de configuração do programa de fidelidade com campos para equivalência de pontos por R$,
+validade dos pontos, tabela de prêmios/descontos e botão Salvar Regras.
+
+<b>10. OBSERVAÇÕES</b>
+
+- A exibição do cartão fidelidade para o cliente ocorre no caso de uso UC03/UC05.
+
+end note
+
+@enduml

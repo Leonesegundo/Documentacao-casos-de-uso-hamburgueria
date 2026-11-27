@@ -1,0 +1,89 @@
+@startuml UC05_GerenciarCarrinhoDeCompras
+
+title Especificação Textual de Caso de Uso
+
+note as UC05
+
+<b>UC05 - GERENCIAR CARRINHO DE COMPRAS</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC05
+Nome: Gerenciar carrinho de compras
+
+<b>2. OBJETIVO</b>
+
+Permitir que o cliente consulte e altere o carrinho antes de
+finalizar o pedido, incluindo a personalização dos itens e
+a aplicação de cupons e pontos de fidelidade.
+
+<b>3. ATORES</b>
+
+Atores:
+- Cliente (ator principal)
+
+<b>4. PRÉ-CONDIÇÕES</b>
+PRE01 - O sistema deve estar disponível.
+PRE02 - O carrinho pode estar vazio ou conter itens adicionados
+a partir do cardápio.
+PRE03 - Para aplicar cupom ou pontos de fidelidade, o cliente
+deve estar autenticado.
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+POS01 - O carrinho deve refletir a operação realizada.
+POS02 - O sistema deve recalcular os valores e o total do carrinho.
+
+<b>Em caso de cancelamento ou falha:</b>
+POS03 - O sistema não deve aplicar alterações não confirmadas.
+POS04 - O sistema deve informar o motivo da falha ao cliente.
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC05_GerenciarCarrinhoDeCompras.svg DiagramaAtividade_UC05_GerenciarCarrinhoDeCompras]]
+
+<b>7. REGRAS DE NEGÓCIO</b>
+RN01 - O cliente pode montar o carrinho sem cadastro.
+RN02 - A quantidade de adicionais deve respeitar o limite
+definido para cada produto.
+RN03 - A remoção de insumos não altera o preço do produto;
+os acréscimos geram valor adicional.
+RN04 - Somente insumos cuja remoção seja permitida podem
+ser removidos.
+RN05 - O ponto da carne só pode ser selecionado nos produtos
+que possuem essa opção.
+RN06 - Os cupons devem obedecer às condições estabelecidas
+pela gerência.
+RN07 - O uso dos pontos deve obedecer às regras do programa
+de fidelidade configuradas pela gerência.
+RN08 - Os preços e a disponibilidade apresentados devem
+estar atualizados.
+
+<b>8. REQUISITOS RELACIONADOS</b>
+AR = Análise e Refinamento de Requisitos.
+R2 = Documento de Requisitos 2.0.
+AR-RF01.2 e AR-RF01.3 - Adicionar e alterar produtos do carrinho.
+AR-RF03.1 a AR-RF03.4 - Personalização do produto.
+AR-RN01, AR-RN02, AR-RN06 e AR-RN07.
+R2-RF01.2, R2-RF01.3, R2-RF03, R2-RN06 e R2-RN07.
+
+<b>9. PROTÓTIPO</b>
+
+Protótipo: Tela de carrinho com a lista de itens, controles de
+quantidade, botões de personalizar e excluir, campo de cupom,
+botão para usar pontos, resumo com total e botão de finalizar.
+
+<b>10. OBSERVAÇÕES</b>
+
+- A consulta ao cardápio e a inclusão de produtos no carrinho
+não aparecem no diagrama. Convém avaliar um caso de uso
+Consultar cardápio e a operação Adicionar item ao carrinho.
+
+- A combinação de cupom com pontos de fidelidade e com outras
+promoções ainda não está definida nos requisitos.
+
+end note
+
+@enduml

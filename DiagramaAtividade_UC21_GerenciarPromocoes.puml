@@ -1,0 +1,46 @@
+@startuml DiagramaAtividade_UC21_GerenciarPromocoes
+
+title Diagrama de Atividades - UC21: Gerenciar Promoções
+
+start
+:Gerente solicita acesso ao gerenciamento de promoções;
+
+if (Usuário é Gerente autenticado?) then (Não [FE01])
+  :Sistema nega acesso e informa perfil não autorizado;
+  stop
+else (Sim [FP01])
+  :Sistema carrega lista de cupons e promoções com status e vigência;
+  
+  switch (Qual operação o Gerente deseja realizar?)
+  case ( Cadastrar Nova Promoção / Cupom [FA01] )
+    :Gerente informa código do cupom, tipo de desconto (porcentagem/valor), valor, validade e valor mínimo de compra;
+    if (Validar dados da promoção) then (Código duplicado [FE02] ou Validade inválida [FE03])
+      :Sistema exige correção dos dados;
+    else (Válidos)
+      :Sistema cadastra a promoção e disponibiliza para uso;
+      :Sistema confirma o cadastro;
+    endif
+    stop
+
+  case ( Alterar Promoção [FA02] )
+    :Gerente seleciona a promoção e altera regras, datas ou limites;
+    :Sistema valida e atualiza a promoção;
+    stop
+
+  case ( Ativar / Desativar Promoção [FA03] )
+    :Gerente altera o status da promoção (Ativo/Inativo);
+    :Sistema atualiza a validade do cupom para aplicação no carrinho (UC05);
+    stop
+
+  case ( Excluir Promoção [FA04] )
+    :Gerente solicita remoção da promoção;
+    :Sistema solicita confirmação;
+    if (Gerente confirma?) then (Sim)
+      :Sistema inativa a promoção mantendo o histórico de uso em pedidos anteriores;
+      :Sistema confirma a operação;
+    endif
+    stop
+  endswitch
+endif
+
+@enduml

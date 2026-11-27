@@ -1,0 +1,63 @@
+@startuml UC26_VisualizarRelatoriosGerenciais
+
+title Especificação Textual de Caso de Uso
+
+note as UC26
+
+<b>UC26 - VISUALIZAR RELATÓRIOS GERENCIAIS</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC26
+Nome: Visualizar relatórios gerenciais
+
+<b>2. OBJETIVO</b>
+
+Permitir que o gerente consulte relatórios e gráficos consolidados sobre faturamento, vendas por produto/categoria, tempo médio de entrega, avaliações de clientes e desempenho operacional.
+
+<b>3. ATORES</b>
+
+Atores:
+- Gerente (ator principal)
+
+<b>4. PRÉ-CONDIÇÕES</b>
+PRE01 - O sistema deve estar disponível.
+PRE02 - O gerente deve estar autenticado com perfil de Gerente.
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+POS01 - O sistema deve apresentar os dados e gráficos estatísticos conforme o período e filtros selecionados.
+POS02 - Os relatórios podem ser exportados nos formatos PDF ou CSV.
+
+<b>Em caso de falha:</b>
+POS03 - O sistema deve informar a indisponibilidade ou falha na geração do relatório.
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC26_VisualizarRelatoriosGerenciais.svg DiagramaAtividade_UC26_VisualizarRelatoriosGerenciais]]
+
+<b>7. REGRAS DE NEGÓCIO</b>
+RN01 - Apenas usuários com perfil Gerente possuem acesso aos relatórios gerenciais e financeiros.
+RN02 - Os dados consolidados nos relatórios devem considerar apenas pedidos finalizados/concluídos.
+RN03 - A exportação de dados observa as políticas de privacidade e retenção de dados do sistema.
+
+<b>8. REQUISITOS RELACIONADOS</b>
+AR = Análise e Refinamento de Requisitos.
+R2 = Documento de Requisitos 2.0.
+AR-RF18.5 - Exibição de relatórios gerenciais e avaliações.
+R2-RF08.9 - Consolidado de vendas, faturamento e desempenho.
+
+<b>9. PROTÓTIPO</b>
+
+Protótipo: Dashboard Gerencial com filtros por período, cartões de métricas (Faturamento, Total de Pedidos, Ticket Médio),
+gráficos de vendas e botões Exportar PDF e Exportar CSV.
+
+<b>10. OBSERVAÇÕES</b>
+
+- O consolidado de avaliações utiliza os dados registrados no caso de uso UC09.
+
+end note
+
+@enduml

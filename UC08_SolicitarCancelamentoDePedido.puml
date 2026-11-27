@@ -1,0 +1,83 @@
+@startuml UC08_SolicitarCancelamentoDePedido
+
+title Especificação Textual de Caso de Uso
+
+note as UC08
+
+<b>UC08 - SOLICITAR CANCELAMENTO DE PEDIDO</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC08
+Nome: Solicitar cancelamento de pedido
+
+<b>2. OBJETIVO</b>
+
+Permitir que o cliente solicite o cancelamento de um pedido
+em andamento e seja informado das condições aplicáveis,
+incluindo possíveis taxas.
+
+<b>3. ATORES</b>
+
+Atores:
+- Cliente (ator principal)
+- Atendente on-line e Gerente (notificados pelo sistema;
+atuam no caso de uso Analisar cancelamento de pedido)
+
+<b>4. PRÉ-CONDIÇÕES</b>
+PRE01 - O sistema deve estar disponível.
+PRE02 - O cliente deve estar autenticado.
+PRE03 - O pedido deve pertencer ao cliente e estar em andamento.
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+POS01 - A solicitação de cancelamento deve ser registrada.
+POS02 - O Atendente on-line deve ser notificado e o Gerente
+deve receber um alerta.
+POS03 - O cliente deve ser informado de que a solicitação
+aguarda análise.
+
+<b>Em caso de cancelamento ou falha:</b>
+POS04 - O pedido deve manter o status atual.
+POS05 - O sistema deve informar o resultado ao cliente.
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC08_SolicitarCancelamentoDePedido.svg DiagramaAtividade_UC08_SolicitarCancelamentoDePedido]]
+
+<b>7. REGRAS DE NEGÓCIO</b>
+RN01 - O cliente só pode solicitar o cancelamento dos próprios
+pedidos em andamento.
+RN02 - A aprovação do cancelamento depende do status atual
+do preparo do pedido.
+RN03 - Pedidos on-line pagos antecipadamente podem estar sujeitos
+a taxa de ressarcimento quando o preparo já tiver sido iniciado.
+RN04 - O valor ou percentual da taxa deve ser definido
+pela hamburgueria.
+RN05 - Cancelamentos e estornos seguem o fluxo de aprovação
+definido pela hamburgueria.
+
+<b>8. REQUISITOS RELACIONADOS</b>
+AR = Análise e Refinamento de Requisitos.
+R2 = Documento de Requisitos 2.0.
+AR-RF10.1 a AR-RF10.4, AR-RN05 e AR-RN10.
+R2-RF04.1 a R2-RF04.3, R2-RN08 e R2-RN09.
+
+<b>9. PROTÓTIPO</b>
+
+Protótipo: Tela do pedido com o botão Solicitar cancelamento,
+tela de confirmação com as condições e a possível taxa,
+botões Confirmar e Voltar, e mensagem de solicitação enviada.
+
+<b>10. OBSERVAÇÕES</b>
+
+- O valor da taxa e o responsável pela autorização do estorno
+não estão definidos nos requisitos (ambiguidades do AR).
+
+- A análise e a decisão ocorrem no caso de uso UC13.
+
+end note
+
+@enduml

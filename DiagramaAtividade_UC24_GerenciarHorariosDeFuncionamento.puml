@@ -1,0 +1,46 @@
+@startuml DiagramaAtividade_UC24_GerenciarHorariosDeFuncionamento
+
+title Diagrama de Atividades - UC24: Gerenciar Horários de Funcionamento
+
+start
+:Gerente solicita acesso à gestão de horários e atendimento;
+
+if (Usuário é Gerente autenticado?) then (Não [FE01])
+  :Sistema nega acesso e informa perfil não autorizado;
+  stop
+else (Sim [FP01])
+  :Sistema exibe a grade semanal de funcionamento e limites atuais;
+  
+  switch (Qual operação o Gerente deseja realizar?)
+  case ( Definir Grade Semanal de Horários [FA01] )
+    :Gerente seleciona os dias da semana e define horários de abertura e fecho;
+    if (Validar intervalos de horário) then (Horários inconsistentes [FE02])
+      :Sistema exige que o horário de fecho seja posterior ao de abertura;
+    else (Válidos)
+      :Sistema atualiza a grade de funcionamento semanal;
+      :Sistema confirma a alteração;
+    endif
+    stop
+
+  case ( Configurar Limite de Pedidos Simultâneos [FA02] )
+    :Gerente informa o número máximo de pedidos que a cozinha pode processar simultaneamente;
+    if (Limite informado é válido? [FE03]) then (Não)
+      :Sistema exige valor limite maior que zero;
+    else (Sim)
+      :Sistema registra o limite de capacidade e confirma;
+    endif
+    stop
+
+  case ( Acionar Encerramento / Abertura de Emergência [FA03] )
+    :Gerente altera a chave manual de controle de recepção de pedidos;
+    if (Encerramento forçado ativado?) then (Sim)
+      :Sistema bloqueia imediatamente novos pedidos on-line (UC06);
+      :Sistema exibe aviso de indisponibilidade temporária na loja;
+    else (Não)
+      :Sistema reabre a recepção de pedidos conforme a grade de horários;
+    endif
+    stop
+  endswitch
+endif
+
+@enduml

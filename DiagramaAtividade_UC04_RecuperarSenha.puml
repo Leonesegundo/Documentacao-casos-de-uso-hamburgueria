@@ -1,0 +1,40 @@
+@startuml DiagramaAtividade_UC04_RecuperarSenha
+
+title Diagrama de Atividades - UC04: Recuperar Senha
+
+start
+:Usuário solicita recuperação de senha na tela de login;
+:Sistema apresenta formulário de recuperação;
+:Usuário informa o e-mail da conta;
+
+if (E-mail possui conta cadastrada?) then (Não [FE01])
+  :Sistema exibe mensagem genérica enviando instruções;
+  stop
+else (Sim [FP01])
+  if (Enviar e-mail de instruções com link temporário) then (Sucesso)
+    :Sistema informa que as instruções foram enviadas;
+    :Usuário acessa o link recebido;
+    
+    if (Validar link) then (Expirado ou Inválido [FE02])
+      :Sistema informa link inválido e sugere nova solicitação;
+      stop
+    else (Válido)
+      :Sistema apresenta formulário de nova senha;
+      :Usuário informa nova senha e confirmação;
+      
+      if (Validar nova senha) then (Fora das regras [FE03])
+        :Sistema informa erros na senha;
+        stop
+      else (Válida)
+        :Sistema registra nova senha e encerra link;
+        :Sistema direciona para UC02 (Efetuar Login);
+        stop
+      endif
+    endif
+  else (Falha no serviço de e-mail [FE04])
+    :Sistema informa que não foi possível enviar o e-mail;
+    stop
+  endif
+endif
+
+@enduml

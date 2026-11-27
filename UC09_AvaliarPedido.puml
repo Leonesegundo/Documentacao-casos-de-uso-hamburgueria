@@ -1,0 +1,79 @@
+@startuml UC09_AvaliarPedido
+
+title Especificação Textual de Caso de Uso
+
+note as UC09
+
+<b>UC09 - AVALIAR PEDIDO</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC09
+Nome: Avaliar pedido
+
+<b>2. OBJETIVO</b>
+
+Permitir que o cliente avalie um pedido concluído quanto à
+velocidade, à qualidade e à integridade do pedido.
+
+<b>3. ATORES</b>
+
+Atores:
+- Cliente (ator principal)
+
+<b>4. PRÉ-CONDIÇÕES</b>
+PRE01 - O sistema deve estar disponível.
+PRE02 - O cliente deve estar autenticado.
+PRE03 - O pedido deve pertencer ao cliente e estar concluído.
+PRE04 - O pedido ainda não deve ter sido avaliado.
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+POS01 - A avaliação deve ser registrada e associada ao pedido.
+POS02 - A avaliação deve ficar disponível para os relatórios
+gerenciais.
+
+<b>Em caso de cancelamento ou falha:</b>
+POS03 - Nenhuma avaliação deve ser registrada.
+POS04 - O sistema deve informar o resultado ao cliente.
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC09_AvaliarPedido.svg DiagramaAtividade_UC09_AvaliarPedido]]
+
+<b>7. REGRAS DE NEGÓCIO</b>
+RN01 - O cliente só pode avaliar pedidos concluídos, ou seja,
+com a entrega ou a retirada confirmada.
+RN02 - A avaliação considera os critérios velocidade, qualidade
+e integridade do pedido.
+RN03 - O cliente só pode avaliar os próprios pedidos.
+RN04 - Cada pedido recebe uma única avaliação (proposta
+de refinamento).
+
+<b>8. REQUISITOS RELACIONADOS</b>
+AR = Análise e Refinamento de Requisitos.
+R2 = Documento de Requisitos 2.0.
+AR-RF07.1 a AR-RF07.3 - Avaliar velocidade, qualidade
+e integridade.
+R2-RF07.4 - Avaliar o pedido.
+AR-RF18.5 - Apresentação das avaliações ao Gerente.
+
+<b>9. PROTÓTIPO</b>
+
+Protótipo: Tela de avaliação com o resumo do pedido, um campo
+de nota para cada critério (velocidade, qualidade e integridade),
+botão de enviar e botão de cancelar.
+
+<b>10. OBSERVAÇÕES</b>
+
+- A escala das notas e o prazo para avaliar um pedido
+não estão definidos nos requisitos.
+
+- A possibilidade de editar uma avaliação já enviada
+deve ser definida pela equipe.
+
+end note
+
+@enduml

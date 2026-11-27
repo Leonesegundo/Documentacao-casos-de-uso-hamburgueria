@@ -1,0 +1,58 @@
+@startuml DiagramaAtividade_UC16_GerenciarAtendimentoPresencialECaixa
+
+title Diagrama de Atividades - UC16: Gerenciar Atendimento Presencial e Caixa
+
+start
+:Atendente Presencial ou Caixa acede ao sistema de Frente de Caixa (POS);
+
+if (Usuário possui perfil autorizado?) then (Não [FE01])
+  :Sistema nega acesso e informa perfil não autorizado;
+  stop
+else (Sim [FP01])
+  switch (Qual operação o operador deseja realizar?)
+  case ( Abertura de Caixa [FA01] )
+    :Caixa informa valor de fundo de maneio inicial e confirma;
+    :Sistema regista abertura do caixa e libera lançamentos;
+    stop
+
+  case ( Lançar Pedido Presencial [FA02] )
+    if (Caixa está aberto?) then (Não [FE02])
+      :Sistema exige abertura prévia do caixa;
+      stop
+    else (Sim)
+      :Operador seleciona itens no menu presencial e adiciona à comanda/mesa;
+      :Operador confirma o pedido;
+      :Sistema envia o pedido presencial diretamente para o KDS da Cozinha (UC14);
+      stop
+    endif
+
+  case ( Receber Pagamento Presencial [FA03] )
+    :Operador seleciona a comanda/pedido presencial;
+    :Operador escolhe a forma de pagamento (Dinheiro, Cartão ou PIX Presencial);
+    
+    if (Pagamento é em Dinheiro?) then (Sim)
+      :Operador informa o valor entregue pelo cliente;
+      :Sistema calcula e exibe o troco;
+    endif
+
+    if (Registrar e confirmar pagamento) then (Sucesso)
+      :Sistema regista a entrada financeira no caixa ativo;
+      :Sistema emite comprovante/nota de venda presencial;
+      stop
+    else (Falha no registro [FE03])
+      :Sistema informa erro no recebimento e retém comanda em aberto;
+      stop
+    endif
+
+  case ( Fechamento de Caixa [FA04] )
+    :Caixa informa valores apurados fisicamente (dinheiro, comprovantes);
+    :Sistema compara valores declarados com lançamentos do sistema;
+    if (Valores conferem?) then (Divergência detetada [FE04])
+      :Sistema alerta divergência e exige justificativa/revisão do Gerente;
+    endif
+    :Sistema encerra a sessão de caixa e emite relatório de fecho;
+    stop
+  endswitch
+endif
+
+@enduml

@@ -1,0 +1,65 @@
+@startuml UC23_GerenciarEnderecosDeEntregaEFrete
+
+title Especificação Textual de Caso de Uso
+
+note as UC23
+
+<b>UC23 - GERENCIAR ENDEREÇOS DE ENTREGA E FRETE</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC23
+Nome: Gerenciar endereços de entrega e frete
+
+<b>2. OBJETIVO</b>
+
+Permitir que o gerente delimite as zonas/bairros de atendimento para entrega, defina as taxas de frete por região/distância e configure os prazos estimados de entrega.
+
+<b>3. ATORES</b>
+
+Atores:
+- Gerente (ator principal)
+- Google Maps (ator secundário, cálculo de distâncias e áreas)
+
+<b>4. PRÉ-CONDIÇÕES</b>
+PRE01 - O sistema deve estar disponível.
+PRE02 - O gerente deve estar autenticado com perfil de Gerente.
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+POS01 - A área de entrega e as taxas de frete devem ser atualizadas no sistema.
+POS02 - O cálculo do frete no carrinho/finalização de pedidos (UC06) passa a utilizar os novos valores configurados.
+
+<b>Em caso de falha:</b>
+POS03 - As zonas de entrega e taxas não devem ser alteradas.
+POS04 - O sistema deve informar o motivo da falha ao gerente.
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC23_GerenciarEnderecosDeEntregaEFrete.svg DiagramaAtividade_UC23_GerenciarEnderecosDeEntregaEFrete]]
+
+<b>7. REGRAS DE NEGÓCIO</b>
+RN01 - Apenas usuários com perfil Gerente podem alterar as zonas de cobertura e tabelas de frete.
+RN02 - Endereços fora das zonas delimitadas devem ter a entrega bloqueada durante a finalização do pedido.
+RN03 - O frete pode ser configurado por valor fixo por bairro, por faixa de quilometragem ou frete grátis condicional.
+
+<b>8. REQUISITOS RELACIONADOS</b>
+AR = Análise e Refinamento de Requisitos.
+R2 = Documento de Requisitos 2.0.
+AR-RF18.5 - Configuração da área de cobertura de entrega.
+R2-RF08.6 - Regras de cálculo de frete e prazos.
+
+<b>9. PROTÓTIPO</b>
+
+Protótipo: Tela de gestão de frete com mapa interativo (polígonos de atendimento), lista de bairros atendidos,
+tabela de valores de frete por raio/zona e botão Salvar Configurações.
+
+<b>10. OBSERVAÇÕES</b>
+
+- O sistema utiliza a API do Google Maps para validar a geolocalização do endereço do cliente no momento da compra.
+
+end note
+
+@enduml

@@ -1,0 +1,46 @@
+@startuml DiagramaAtividade_UC17_GerenciarUsuarios
+
+title Diagrama de Atividades - UC17: Gerenciar Usuários
+
+start
+:Gerente solicita acesso ao gerenciamento de usuários;
+
+if (Usuário é Gerente autenticado?) then (Não [FE01])
+  :Sistema nega acesso e informa perfil não autorizado;
+  stop
+else (Sim [FP01])
+  :Sistema lista os colaboradores cadastrados com nome, e-mail e perfil;
+  
+  switch (Qual operação o Gerente deseja realizar?)
+  case ( Cadastrar Novo Colaborador [FA01] )
+    :Gerente informa nome, e-mail, telefone, senha e perfil (Atendente, Cozinheiro, Entregador, Caixa ou Gerente);
+    if (Validar dados e e-mail único) then (E-mail existente [FE02] ou Dados inválidos [FE03])
+      :Sistema informa erro e exige correção;
+    else (Válidos)
+      :Sistema cria a conta do colaborador com o perfil atribuído;
+      :Sistema confirma o cadastro;
+    endif
+    stop
+
+  case ( Alterar Dados do Colaborador [FA02] )
+    :Gerente seleciona o colaborador e altera informações;
+    :Sistema valida e atualiza os dados no banco;
+    stop
+
+  case ( Alterar Perfil/Permissões [FA03] )
+    :Gerente seleciona colaborador e atribui novo perfil de acesso;
+    :Sistema atualiza as permissões de acesso do usuário;
+    stop
+
+  case ( Desativar Colaborador [FA04] )
+    :Gerente seleciona colaborador e solicita desativação;
+    :Sistema solicita confirmação da operação;
+    if (Gerente confirma?) then (Sim)
+      :Sistema desativa a conta e bloqueia logins futuros;
+      :Sistema confirma a desativação;
+    endif
+    stop
+  endswitch
+endif
+
+@enduml

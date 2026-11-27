@@ -1,0 +1,66 @@
+@startuml UC11_GerenciarFavoritos
+
+title Especificação Textual de Caso de Uso
+
+note as UC11
+
+<b>UC11 - GERENCIAR FAVORITOS</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC11
+Nome: Gerenciar favoritos
+
+<b>2. OBJETIVO</b>
+
+Permitir que o cliente consulte, adicione e remova produtos
+e pedidos da sua lista de favoritos para agilizar compras futuras.
+
+<b>3. ATORES</b>
+
+Atores:
+- Cliente (ator principal)
+
+<b>4. PRÉ-CONDIÇÕES</b>
+PRE01 - O sistema deve estar disponível.
+PRE02 - O cliente deve estar autenticado.
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+POS01 - A lista de favoritos deve ser atualizada conforme a operação.
+POS02 - Os itens favoritados devem ficar disponíveis para acesso rápido.
+
+<b>Em caso de falha:</b>
+POS03 - A lista de favoritos não deve ser alterada.
+POS04 - O sistema deve informar o motivo da falha ao cliente.
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC11_GerenciarFavoritos.svg DiagramaAtividade_UC11_GerenciarFavoritos]]
+
+<b>7. REGRAS DE NEGÓCIO</b>
+RN01 - O cliente só pode gerenciar os próprios favoritos.
+RN02 - Um mesmo produto ou pedido só pode ser adicionado aos favoritos uma vez.
+RN03 - Favoritar um pedido não altera as regras dos produtos contidos nele.
+
+<b>8. REQUISITOS RELACIONADOS</b>
+AR = Análise e Refinamento de Requisitos.
+R2 = Documento de Requisitos 2.0.
+AR-RF09 - Favoritar produtos ou pedidos.
+R2-RF01.3 - Adicionar produtos ao carrinho a partir dos favoritos.
+
+<b>9. PROTÓTIPO</b>
+
+Protótipo: Tela de lista de favoritos com abas para Produtos e Pedidos,
+botões para adicionar ao carrinho e opção de remover favorito.
+
+<b>10. OBSERVAÇÕES</b>
+
+- A inclusão direta de todos os itens de um pedido favoritado no carrinho
+deve respeitar a disponibilidade atual dos produtos.
+
+end note
+
+@enduml

@@ -1,0 +1,64 @@
+@startuml UC20_GerenciarEstoque
+
+title Especificação Textual de Caso de Uso
+
+note as UC20
+
+<b>UC20 - GERENCIAR ESTOQUE</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC20
+Nome: Gerenciar estoque
+
+<b>2. OBJETIVO</b>
+
+Permitir que o gerente consulte o saldo dos insumos, registre entradas (compras/fornecedores), saídas manuais (perdas/descartes) e acompanhe a baixa automática realizada pelas vendas dos produtos.
+
+<b>3. ATORES</b>
+
+Atores:
+- Gerente (ator principal)
+
+<b>4. PRÉ-CONDIÇÕES</b>
+PRE01 - O sistema deve estar disponível.
+PRE02 - O gerente deve estar autenticado com perfil de Gerente.
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+POS01 - A quantidade em estoque dos insumos deve ser atualizada no sistema.
+POS02 - Os alertas de estoque mínimo devem ser emitidos quando a quantidade atingir o limite crítico.
+
+<b>Em caso de falha:</b>
+POS03 - As quantidades dos insumos em estoque não devem ser alteradas.
+POS04 - O sistema deve informar o motivo da falha ao gerente.
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC20_GerenciarEstoque.svg DiagramaAtividade_UC20_GerenciarEstoque]]
+
+<b>7. REGRAS DE NEGÓCIO</b>
+RN01 - Apenas usuários com perfil Gerente podem registrar movimentações manuais de entrada ou perda no estoque.
+RN02 - Cada pedido finalizado/aprovado gera baixa automática dos insumos conforme a receita/ficha técnica do produto.
+RN03 - O sistema deve emitir alerta visual quando o saldo de um insumo estiver abaixo do estoque mínimo configurado.
+
+<b>8. REQUISITOS RELACIONADOS</b>
+AR = Análise e Refinamento de Requisitos.
+R2 = Documento de Requisitos 2.0.
+AR-RF17.3 e AR-RF17.4 - Controle e movimentação de estoque.
+R2-RF08.3 - Alertas de estoque mínimo e baixa automática.
+
+<b>9. PROTÓTIPO</b>
+
+Protótipo: Tela de controle de estoque com tabela de insumos, quantidade atual, estoque mínimo,
+botões Registrar Entrada, Registrar Perda/Ajuste e histórico de movimentações.
+
+<b>10. OBSERVAÇÕES</b>
+
+- A integração com a baixa automática depende do correto vínculo entre insumos e produtos (UC18 e UC19).
+
+end note
+
+@enduml

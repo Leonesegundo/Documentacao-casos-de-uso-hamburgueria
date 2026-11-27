@@ -1,0 +1,42 @@
+@startuml DiagramaAtividade_UC19_GerenciarInsumos
+
+title Diagrama de Atividades - UC19: Gerenciar Insumos
+
+start
+:Gerente solicita acesso ao gerenciamento de insumos;
+
+if (Usuário é Gerente autenticado?) then (Não [FE01])
+  :Sistema nega acesso e informa perfil não autorizado;
+  stop
+else (Sim [FP01])
+  :Sistema carrega lista de insumos com unidade de medida e status;
+  
+  switch (Qual operação o Gerente deseja realizar?)
+  case ( Cadastrar Novo Insumo [FA01] )
+    :Gerente informa nome do insumo, unidade de medida (kg, g, un, l) e custo unitário base;
+    if (Validar dados do insumo) then (Unidade inválida [FE02] ou Insumo já existe [FE03])
+      :Sistema exige correção dos dados informados;
+    else (Válidos)
+      :Sistema regista o novo insumo no catálogo;
+      :Sistema confirma o cadastro;
+    endif
+    stop
+
+  case ( Alterar Insumo [FA02] )
+    :Gerente seleciona o insumo e altera nome, unidade ou custo base;
+    :Sistema valida e atualiza as informações do insumo;
+    stop
+
+  case ( Desativar Insumo [FA03] )
+    :Gerente seleciona o insumo e solicita desativação;
+    if (Insumo está vinculado a produto ativo? [FE04]) then (Sim)
+      :Sistema alerta que o insumo está em uso na ficha técnica de um produto ativo;
+    else (Não)
+      :Sistema desativa o insumo mantendo histórico de uso;
+      :Sistema confirma a desativação;
+    endif
+    stop
+  endswitch
+endif
+
+@enduml

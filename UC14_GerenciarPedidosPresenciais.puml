@@ -1,0 +1,65 @@
+@startuml UC14_ExibirFilaDeProducaoDaCozinha
+
+title Especificação Textual de Caso de Uso
+
+note as UC14
+
+<b>UC14 - EXIBIR FILA DE PRODUÇÃO DA COZINHA</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC14
+Nome: Exibir fila de produção da cozinha
+
+<b>2. OBJETIVO</b>
+
+Permitir que a equipe da cozinha (cozinheiros) visualize os pedidos aprovados em fila de produção, organizados por ordem de chegada e prioridade, e atualize o status dos pratos em preparo.
+
+<b>3. ATORES</b>
+
+Atores:
+- Cozinheiro (ator principal)
+- Gerente (acesso de visualização e supervisão)
+
+<b>4. PRÉ-CONDIÇÕES</b>
+PRE01 - O sistema deve estar disponível.
+PRE02 - O operador deve estar autenticado com perfil Cozinheiro ou Gerente.
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+POS01 - A fila de produção deve ser exibida atualizada em tempo real (KDS).
+POS02 - A alteração do status do pedido para "Pronto" deve notificar o setor de entrega/balcão.
+
+<b>Em caso de falha:</b>
+POS03 - A fila de produção deve manter o estado anterior.
+POS04 - O sistema deve informar o motivo da falha ao operador.
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC14_ExibirFilaDeProducaoDaCozinha.svg DiagramaAtividade_UC14_ExibirFilaDeProducaoDaCozinha]]
+
+<b>7. REGRAS DE NEGÓCIO</b>
+RN01 - Apenas pedidos aprovados pelo atendimento entram na fila de produção da cozinha.
+RN02 - Os pedidos devem ser organizados prioritariamente por ordem cronológica de aprovação.
+RN03 - A personalização de ingredientes e o ponto da carne devem ser destacados para evitar erros de produção.
+
+<b>8. REQUISITOS RELACIONADOS</b>
+AR = Análise e Refinamento de Requisitos.
+R2 = Documento de Requisitos 2.0.
+AR-RF12.1 a AR-RF12.4 - Display de produção da cozinha (KDS).
+R2-RF05.2 - Atualização de status de preparo.
+
+<b>9. PROTÓTIPO</b>
+
+Protótipo: Tela de KDS (Kitchen Display System) com cartões de pedidos (itens, observações, adicionais, tempo de espera)
+e botões de ação para iniciar e concluir o preparo.
+
+<b>10. OBSERVAÇÕES</b>
+
+- O painel deve ser otimizado para telas sensíveis ao toque (touchscreen) de uso na cozinha.
+
+end note
+
+@enduml

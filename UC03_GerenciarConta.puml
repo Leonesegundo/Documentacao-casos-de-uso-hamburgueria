@@ -1,0 +1,121 @@
+@startuml UC03_GerenciarConta
+
+title Especificação Textual de Caso de Uso
+
+note as UC03
+
+<b>UC03 - GERENCIAR CONTA</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC03
+Nome: Gerenciar conta
+
+
+<b>2. OBJETIVO</b>
+
+Permitir que o usuário acesse as operações de alteração dos dados,
+opção de nota fiscal, cartão fidelidade, endereços, desativação
+e exclusão de sua conta.
+
+
+<b>3. ATORES</b>
+
+Ator principal: Usuário.
+
+Perfis com acesso herdado de Usuário:
+- Cliente
+- Cozinheiro
+- Entregador
+- Caixa
+- Gerente
+- Atendente
+- Atendente on-line e atendente presencial, por especialização de Atendente
+
+
+<b>4. PRÉ-CONDIÇÕES</b>
+
+PRE01 - O sistema deve estar disponível.
+
+PRE02 - Para realizar qualquer operação sobre a conta,
+o usuário deve estar autenticado.
+
+PRE03 - O usuário autenticado somente pode gerenciar a própria conta.
+
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+
+POS01 - A operação selecionada deve ser concluída
+e o sistema deve apresentar sua confirmação.
+
+POS02 - Alterações devem ser associadas à conta do usuário autenticado.
+
+<b>Em caso de cancelamento ou falha:</b>
+
+POS03 - O sistema não deve aplicar alterações não confirmadas.
+
+POS04 - O sistema deve informar o resultado sem expor dados sensíveis.
+
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC03_GerenciarConta.svg DiagramaAtividade_UC03_GerenciarConta]]
+
+
+<b>7. REGRAS DE NEGÓCIO</b>
+
+RN01 - Cada usuário pode visualizar, alterar, desativar ou excluir
+somente a própria conta e os próprios endereços.
+
+RN02 - Desativar conta e Excluir conta são operações distintas.
+A exclusão observa a política de retenção de dados.
+
+RN03 - Os endereços de cobrança e de entrega devem ser escolhidos
+entre os endereços cadastrados na conta do usuário.
+
+RN04 - Os perfis especializados herdam de Usuário o acesso
+ao caso de uso Gerenciar conta.
+
+RN05 - Atendente on-line e atendente presencial herdam esse acesso
+por meio de Atendente.
+
+
+<b>8. DESCRIÇÃO DO PROTÓTIPO</b>
+
+O protótipo apresenta uma tela de gerenciamento da conta após
+a autenticação do usuário. A tela identifica o perfil ativo e oferece
+as opções Alterar dados da conta, Selecionar opção para receber nota fiscal, Visualizar cartão
+fidelidade, Gerenciar endereços, Desativar conta e Excluir conta.
+
+Na opção Alterar dados da conta, o protótipo apresenta um formulário
+com os dados da conta, além dos comandos Salvar e Cancelar. Campos
+inválidos são destacados com uma mensagem para correção, sem descartar
+os dados já informados.
+
+Na opção Selecionar opção para receber nota fiscal, o protótipo
+apresenta as opções de recebimento, com os comandos Salvar e Cancelar.
+
+Na opção Visualizar cartão fidelidade, o sistema exibe os selos
+acumulados em modo de consulta e oferece retorno à tela de
+gerenciamento.
+
+Na opção Gerenciar endereços, o protótipo lista os endereços
+cadastrados, indicando o favorito e os de cobrança e entrega, e oferece
+os comandos Novo endereço, Alterar, Excluir, Favoritar e Cobrança
+e entrega. Os formulários de endereço e a definição de cobrança e
+entrega possuem os comandos Salvar e Cancelar. A exclusão de endereço
+exige confirmação explícita.
+
+Nas opções Desativar conta e Excluir conta, o protótipo apresenta uma
+confirmação explícita antes de executar a operação. Cancelar mantém a
+conta sem alterações; confirmar exibe o resultado e encerra a sessão.
+
+As operações dizem respeito somente à conta do usuário autenticado.
+Os perfis especializados utilizam as mesmas funcionalidades herdadas.
+
+end note
+
+@enduml

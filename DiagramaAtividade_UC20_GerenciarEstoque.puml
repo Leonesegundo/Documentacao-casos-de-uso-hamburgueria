@@ -1,0 +1,47 @@
+@startuml DiagramaAtividade_UC20_GerenciarEstoque
+
+title Diagrama de Atividades - UC20: Gerenciar Estoque
+
+start
+:Gerente solicita acesso ao controle de estoque;
+
+if (Usuário é Gerente autenticado?) then (Não [FE01])
+  :Sistema nega acesso e informa perfil não autorizado;
+  stop
+else (Sim [FP01])
+  :Sistema carrega lista de insumos com saldos atuais e limites mínimos;
+  
+  switch (Qual operação o Gerente deseja realizar?)
+  case ( Consultar Saldo e Alertas [FA01] )
+    :Sistema apresenta tabela de insumos e destaca itens abaixo do estoque mínimo;
+    stop
+
+  case ( Registrar Entrada de Estoque [FA02] )
+    :Gerente seleciona o insumo e informa a quantidade comprada/recebida;
+    if (Quantidade informada é válida? [FE02]) then (Não)
+      :Sistema exige quantidade maior que zero;
+    else (Sim)
+      :Sistema soma a quantidade ao saldo atual do insumo;
+      :Sistema regista a movimentação de entrada e confirma;
+    endif
+    stop
+
+  case ( Registrar Perda / Saída Manual [FA03] )
+    :Gerente seleciona o insumo, informa a quantidade descartada e o motivo (ex: validade, avaria);
+    if (Quantidade a retirar <= saldo atual? [FE03]) then (Não)
+      :Sistema alerta saldo insuficiente para dar baixa;
+    else (Sim)
+      :Sistema subtrai a quantidade do saldo atual;
+      :Sistema regista a movimentação de perda e confirma;
+    endif
+    stop
+
+  case ( Processar Baixa Automática de Venda [FA04] )
+    :Sistema identifica pedido aprovado/concluído (UC12/UC16);
+    :Sistema calcula insumos consumidos segundo a receita dos produtos;
+    :Sistema deduz automaticamente as quantidades do estoque;
+    stop
+  endswitch
+endif
+
+@enduml

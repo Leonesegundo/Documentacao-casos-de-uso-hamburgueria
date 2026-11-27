@@ -1,0 +1,41 @@
+@startuml DiagramaAtividade_UC14_ExibirFilaDeProducaoDaCozinha
+
+title Diagrama de Atividades - UC14: Exibir Fila de Produção da Cozinha
+
+start
+:Cozinheiro ou Gerente acede ao ecran da cozinha (KDS);
+
+if (Usuário possui perfil autorizado?) then (Não [FE01])
+  :Sistema nega acesso e informa perfil não autorizado;
+  stop
+else (Sim [FP01])
+  :Sistema carrega a fila de produção com pedidos no status 'Aprovado' e 'Em Preparação';
+  
+  if (Existem pedidos na fila?) then (Não [FE02])
+    :Sistema exibe mensagem de fila vazia e aguarda novos pedidos em tempo real;
+    stop
+  else (Sim)
+    :Sistema exibe cartões dos pedidos com itens, personalizações e cronómetro de espera;
+    
+    switch (Ação do Cozinheiro)
+    case ( Iniciar Preparo do Pedido [FA01] )
+      :Cozinheiro seleciona o pedido e clica em Iniciar Preparo;
+      :Sistema atualiza o status do pedido para 'Em Preparação';
+      :Sistema atualiza o painel geral de pedidos (UC12);
+      stop
+
+    case ( Concluir Preparo do Pedido [FA02] )
+      :Cozinheiro finaliza a produção dos itens e clica em Concluir/Pronto;
+      :Sistema altera o status do pedido para 'Pronto';
+      :Sistema notifica o setor de expedição/entrega (UC15);
+      stop
+
+    case ( Filtrar por Categoria ou Pedido [FA03] )
+      :Cozinheiro aplica filtro de visualização (ex: hambúrgueres vs acompanhamentos);
+      :Sistema reorganiza os cartões exibidos conforme o filtro;
+      stop
+    endswitch
+  endif
+endif
+
+@enduml

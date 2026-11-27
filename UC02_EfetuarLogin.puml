@@ -1,0 +1,118 @@
+@startuml UC02_EfetuarLogin
+
+title Especificação Textual de Caso de Uso
+
+note as UC02
+
+<b>UC02 - EFETUAR LOGIN</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC02
+Nome: Efetuar login
+
+
+<b>2. OBJETIVO</b>
+
+Permitir que o usuário informe seu e-mail e sua senha e seja
+autenticado para acessar as funcionalidades disponíveis
+para o seu perfil.
+
+
+<b>3. ATORES</b>
+
+Atores:
+- Usuário (ator principal)
+- Google ou Outlook (provedor de autenticação secundário)
+
+
+<b>4. PRÉ-CONDIÇÕES</b>
+
+PRE01 - O sistema deve estar disponível.
+
+PRE02 - O usuário deve possuir uma conta cadastrada.
+
+PRE03 - A conta do usuário não deve estar bloqueada.
+
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+
+POS01 - O usuário deve ser autenticado pelo sistema.
+
+POS02 - Uma sessão de acesso deve ser iniciada.
+
+POS03 - O sistema deve apresentar as funcionalidades
+permitidas ao perfil do usuário.
+
+<b>Em caso de falha:</b>
+
+POS04 - O acesso não deve ser autorizado.
+
+POS05 - O sistema deve informar o motivo da falha
+ao usuário sem expor dados sensíveis.
+
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC02_EfetuarLogin.svg DiagramaAtividade_UC02_EfetuarLogin]]
+
+
+<b>7. REGRAS DE NEGÓCIO</b>
+
+RN01 - O e-mail é o identificador padrão para o login.
+
+RN02 - O usuário pode autenticar-se com e-mail e senha
+ou por meio de uma conta Google ou Outlook.
+
+RN03 - O acesso somente deve ser liberado após
+a validação das credenciais ou da autenticação externa.
+
+RN04 - A senha não deve ser exibida nem armazenada
+em formato legível.
+
+RN05 - O usuário somente pode acessar as funcionalidades
+permitidas ao seu perfil.
+
+RN06 - Contas bloqueadas não podem iniciar uma sessão,
+inclusive na autenticação por Google ou Outlook.
+
+
+<b>8. REQUISITOS RELACIONADOS</b>
+
+RF01 - Criar conta.
+
+RF02 - Validar e-mail e senha do usuário.
+
+RF03 - Autenticar usuário com conta Google ou Outlook.
+
+RF04 - Iniciar sessão de acesso.
+
+RF05 - Recuperar senha.
+
+RF06 - Controlar acesso por perfil de usuário.
+
+
+<b>9. PROTÓTIPO</b>
+
+Protótipo: Tela de login com campos para e-mail e senha,
+botão de acesso, opções de autenticação com Google e Outlook,
+opção de recuperação de senha e opção de criação de conta.
+
+
+<b>10. OBSERVAÇÕES</b>
+
+- A política de tentativas máximas de login pode ser
+detalhada em um requisito específico de segurança.
+
+- Os fluxos de recuperação de senha são detalhados
+no caso de uso Recuperar senha, que estende Efetuar login.
+
+- Google e Outlook devem confirmar a identidade do usuário
+antes que o sistema inicie a sessão.
+
+end note
+
+@enduml

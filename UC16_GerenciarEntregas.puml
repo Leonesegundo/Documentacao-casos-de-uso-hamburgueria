@@ -1,0 +1,67 @@
+@startuml UC16_GerenciarAtendimentoPresencialECaixa
+
+title Especificação Textual de Caso de Uso
+
+note as UC16
+
+<b>UC16 - GERENCIAR ATENDIMENTO PRESENCIAL E CAIXA</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC16
+Nome: Gerenciar atendimento presencial e caixa
+
+<b>2. OBJETIVO</b>
+
+Permitir que o atendente presencial e o caixa realizem o atendimento no balcão/mesa, lancem pedidos presenciais, recebam pagamentos presenciais (incluindo dinheiro) e operem a abertura e encerramento do caixa.
+
+<b>3. ATORES</b>
+
+Atores:
+- Atendente presencial (ator principal - lançamento de pedidos)
+- Caixa (ator principal - recebimento de valores e operação de caixa)
+- Gerente (supervisão e sangria/suprimento de caixa)
+
+<b>4. PRÉ-CONDIÇÕES</b>
+PRE01 - O sistema deve estar disponível.
+PRE02 - O operador deve estar autenticado com perfil autorizado.
+PRE03 - O caixa deve estar aberto para registro de pagamentos.
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+POS01 - O pedido presencial deve ser registrado e enviado para a fila de produção da cozinha.
+POS02 - O pagamento presencial deve ser registrado e o comprovante/cupom impresso.
+
+<b>Em caso de falha:</b>
+POS03 - O pedido/pagamento não deve ser concluído e o caixa deve manter a conciliação.
+POS04 - O sistema deve informar o motivo da falha ao operador.
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC16_GerenciarAtendimentoPresencialECaixa.svg DiagramaAtividade_UC16_GerenciarAtendimentoPresencialECaixa]]
+
+<b>7. REGRAS DE NEGÓCIO</b>
+RN01 - Vendas presenciais no balcão permitem pagamento em dinheiro com cálculo automático de troco.
+RN02 - Operações de fechamento de caixa exigem conferência de saldo físico e sistema.
+RN03 - Descontos manuais no caixa requerem autorização prévia do Gerente.
+
+<b>8. REQUISITOS RELACIONADOS</b>
+AR = Análise e Refinamento de Requisitos.
+R2 = Documento de Requisitos 2.0.
+AR-RF14.1 a AR-RF14.5 - Lançamento de pedidos presenciais e frente de caixa.
+R2-RF06.1 a R2-RF06.3 - Abertura, recebimento e fechamento de caixa.
+
+<b>9. PROTÓTIPO</b>
+
+Protótipo: Tela de Frente de Caixa (POS) com seleção de produtos por categoria, resumo da comanda/mesa,
+opções de pagamento (Dinheiro, Cartão Presencial, PIX Presencial) e botões de Operações de Caixa.
+
+<b>10. OBSERVAÇÕES</b>
+
+- Pedidos lançados presencialmente entram diretamente na fila do KDS (UC14) identificados como "Balcão" ou "Mesa".
+
+end note
+
+@enduml

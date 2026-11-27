@@ -1,0 +1,46 @@
+@startuml DiagramaAtividade_UC22_GerenciarProgramaDeFidelidade
+
+title Diagrama de Atividades - UC22: Gerenciar Programa de Fidelidade
+
+start
+:Gerente solicita acesso às configurações do programa de fidelidade;
+
+if (Usuário é Gerente autenticado?) then (Não [FE01])
+  :Sistema nega acesso e informa perfil não autorizado;
+  stop
+else (Sim [FP01])
+  :Sistema exibe parâmetros atuais de acúmulo e resgate de pontos;
+  
+  switch (Qual operação o Gerente deseja realizar?)
+  case ( Configurar Taxa de Acúmulo de Pontos [FA01] )
+    :Gerente define a conversão de reais gastos em pontos (ex: R$ 10 = 1 ponto);
+    :Gerente define validade dos pontos em dias;
+    if (Validar valores informados) then (Valores inválidos [FE02])
+      :Sistema exige taxa e validade maiores que zero;
+    else (Válidos)
+      :Sistema atualiza a regra de acúmulo e confirma;
+    endif
+    stop
+
+  case ( Cadastrar / Alterar Prémio de Resgate [FA02] )
+    :Gerente informa prémio ou valor de desconto e a pontuação necessária para resgate;
+    if (Pontuação informada é válida? [FE03]) then (Não)
+      :Sistema exige pontuação válida;
+    else (Sim)
+      :Sistema salva o prémio no catálogo do programa de fidelidade;
+      :Sistema confirma a operação;
+    endif
+    stop
+
+  case ( Ajustar Saldo de Pontos Manualmente [FA03] )
+    :Gerente busca a conta do cliente (UC03) e informa ajuste de pontos com justificativa;
+    if (Justificativa informada? [FE04]) then (Não)
+      :Sistema exige preenchimento da justificativa;
+    else (Sim)
+      :Sistema atualiza o saldo do cliente e regista a ocorrência no histórico;
+      stop
+    endif
+  endswitch
+endif
+
+@enduml

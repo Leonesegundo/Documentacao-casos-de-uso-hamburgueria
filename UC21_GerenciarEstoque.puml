@@ -1,0 +1,64 @@
+@startuml UC21_GerenciarPromocoes
+
+title Especificação Textual de Caso de Uso
+
+note as UC21
+
+<b>UC21 - GERENCIAR PROMOÇÕES</b>
+
+<b>1. IDENTIFICAÇÃO</b>
+
+ID: UC21
+Nome: Gerenciar promoções
+
+<b>2. OBJETIVO</b>
+
+Permitir que o gerente crie, consulte, altere, ative e desative cupons de desconto e regras promocionais temporárias (ex: descontos percentuais, valor fixo, frete grátis e combos).
+
+<b>3. ATORES</b>
+
+Atores:
+- Gerente (ator principal)
+
+<b>4. PRÉ-CONDIÇÕES</b>
+PRE01 - O sistema deve estar disponível.
+PRE02 - O gerente deve estar autenticado com perfil de Gerente.
+
+<b>5. PÓS-CONDIÇÕES</b>
+
+<b>Em caso de sucesso:</b>
+POS01 - O cupom ou regra promocional deve ser cadastrado/atualizado no sistema.
+POS02 - As promoções ativas ficam disponíveis para aplicação no carrinho pelos clientes (UC05).
+
+<b>Em caso de falha:</b>
+POS03 - As regras promocionais não devem ser alteradas.
+POS04 - O sistema deve informar o motivo da falha ao gerente.
+
+<b>6. FLUXOS DE EXECUÇÃO (PRINCIPAL, ALTERNATIVOS E EXCEÇÃO)</b>
+
+Os fluxos detalhados deste caso de uso estão disponíveis no seguinte diagrama:
+[[../OUT/DiagramaAtividade_UC21_GerenciarPromocoes.svg DiagramaAtividade_UC21_GerenciarPromocoes]]
+
+<b>7. REGRAS DE NEGÓCIO</b>
+RN01 - Apenas usuários com perfil Gerente podem cadastrar ou alterar promoções.
+RN02 - Cada cupom deve possuir código único, período de validade e limite de usos (se aplicável).
+RN03 - O valor do desconto não pode ultrapassar o valor total do pedido.
+
+<b>8. REQUISITOS RELACIONADOS</b>
+AR = Análise e Refinamento de Requisitos.
+R2 = Documento de Requisitos 2.0.
+AR-RF18.1 a AR-RF18.3 - Cadastro de cupons e promoções.
+R2-RF08.4 - Regras de descontos e campanhas.
+
+<b>9. PROTÓTIPO</b>
+
+Protótipo: Tela de gestão de promoções com lista de cupons, tipo de desconto, validade, status (Ativo/Inativo),
+botões Nova Promoção, Editar e Desativar.
+
+<b>10. OBSERVAÇÕES</b>
+
+- A verificação de cumulatividade entre cupons e pontos de fidelidade é configurada nesta gestão.
+
+end note
+
+@enduml

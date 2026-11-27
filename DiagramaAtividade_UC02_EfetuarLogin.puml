@@ -1,0 +1,55 @@
+@startuml DiagramaAtividade_UC02_EfetuarLogin
+
+title Diagrama de Atividades - UC02: Efetuar Login
+
+start
+:Usuário solicita acesso à tela de login;
+:Sistema apresenta formulário de autenticação;
+
+switch (Qual a forma de acesso escolhida?)
+case ( Credenciais Locais )
+  :Usuário informa e-mail e senha;
+  :Usuário solicita a realização do login;
+  
+  if (Validar credenciais do usuário) then (Credenciais válidas [FP01])
+    if (Verificar status da conta) then (Conta Bloqueada [FE02])
+      :Sistema informa que o acesso está bloqueado e orienta contato com suporte;
+      stop
+    else (Conta Ativa)
+      :Sistema identifica o perfil do usuário;
+      :Sistema inicia sessão para o usuário;
+      :Sistema apresenta a tela inicial conforme o perfil;
+      stop
+    endif
+  else (Credenciais Inválidas [FE01])
+    :Sistema informa que credenciais são inválidas;
+    :Usuário pode corrigir dados e tentar novamente;
+    stop
+  endif
+
+case ( Autenticar com Google / Outlook [FA03] )
+  :Usuário escolhe autenticar com Google ou Outlook;
+  :Sistema direciona usuário para o provedor selecionado;
+  :Usuário autoriza acesso no provedor externo;
+  if (Validar autenticação e status da conta) then (Autorizado e Ativo)
+    :Sistema identifica o perfil do usuário;
+    :Sistema inicia sessão para o usuário;
+    :Sistema apresenta a tela inicial conforme o perfil;
+    stop
+  else (Conta Bloqueada [FE02])
+    :Sistema informa que a conta está bloqueada;
+    stop
+  endif
+
+case ( Recuperar Senha [FA01] )
+  :Usuário solicita recuperação de senha;
+  :Sistema direciona para o caso de uso UC04 - Recuperar Senha;
+  stop
+
+case ( Criar Conta [FA02] )
+  :Usuário solicita criação de conta;
+  :Sistema direciona para o caso de uso UC01 - Criar Conta;
+  stop
+endswitch
+
+@enduml

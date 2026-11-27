@@ -1,0 +1,52 @@
+@startuml DiagramaAtividade_UC13_AnalisarCancelamentoDePedido
+
+title Diagrama de Atividades - UC13: Analisar Cancelamento de Pedido
+
+start
+:Atendente On-line ou Gerente solicita acesso às solicitações de cancelamento;
+
+if (Usuário possui perfil autorizado?) then (Não [FE01])
+  :Sistema nega acesso e informa perfil não autorizado;
+  stop
+else (Sim [FP01])
+  :Sistema busca solicitações de cancelamento pendentes (UC08);
+  
+  if (Existem solicitações pendentes?) then (Não [FE02])
+    :Sistema informa que não há solicitações pendentes de análise;
+    stop
+  else (Sim)
+    :Sistema lista solicitações pendentes com detalhes do pedido e status de preparo;
+    :Operador seleciona uma solicitação;
+    
+    switch (Qual a decisão do operador?)
+    case ( Aprovar Cancelamento Integral [FA01] )
+      :Operador aprova o cancelamento sem taxas (preparo não iniciado);
+      :Sistema altera status do pedido para 'Cancelado';
+      :Sistema solicita estorno integral à operadora financeira;
+      :Sistema notifica cliente sobre o cancelamento e o reembolso;
+      stop
+
+    case ( Aprovar com Retenção de Taxa [FA02] )
+      :Operador indica que preparo já foi iniciado e exige taxa;
+      if (Exige alçada do Gerente e operador não é Gerente? [FE03]) then (Sim)
+        :Sistema exige confirmação/credencial do Gerente;
+      endif
+      :Sistema altera status do pedido para 'Cancelado com Taxa';
+      :Sistema calcula taxa, solicita estorno parcial e notifica cliente;
+      stop
+
+    case ( Recusar Cancelamento [FA03] )
+      :Operador decide recusar a solicitação;
+      :Operador preenche a justificativa da recusa;
+      if (Justificativa foi preenchida? [FE04]) then (Não)
+        :Sistema exige o preenchimento da justificativa;
+      else (Sim)
+        :Sistema mantém o pedido em andamento no status anterior;
+        :Sistema notifica o cliente com a justificativa da recusa;
+      endif
+      stop
+    endswitch
+  endif
+endif
+
+@enduml
