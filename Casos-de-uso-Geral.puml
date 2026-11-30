@@ -1,0 +1,79 @@
+@startuml DiagramaGeralCasosDeUso
+
+title Diagrama Geral de Casos de Uso - Sistema Hamburgueria
+
+left to right direction
+
+actor "Cliente" as cli
+actor "Atendente" as ate
+actor "Cozinheiro" as coz
+actor "Entregador" as ent
+actor "Caixa" as cxa
+actor "Gerente" as ger
+
+package "Módulo do Cliente" {
+  usecase "UC01 - Criar Conta\n[[../UC01_CriarConta.puml Doc]] | [[DiagramaAtividade_UC01_CriarConta.svg Diagrama]]" as UC01
+  usecase "UC02 - Efetuar Login\n[[../UC02_EfetuarLogin.puml Doc]] | [[DiagramaAtividade_UC02_EfetuarLogin.svg Diagrama]]" as UC02
+  usecase "UC03 - Gerenciar Conta\n[[../UC03_GerenciarConta.puml Doc]] | [[DiagramaAtividade_UC03_GerenciarConta.svg Diagrama]]" as UC03
+  usecase "UC04 - Recuperar Senha\n[[../UC04_RecuperarSenha.puml Doc]] | [[DiagramaAtividade_UC04_RecuperarSenha.svg Diagrama]]" as UC04
+  usecase "UC05 - Gerenciar Carrinho de Compras\n[[../UC05_GerenciarCarrinhoDeCompras.puml Doc]] | [[DiagramaAtividade_UC05_GerenciarCarrinhoDeCompras.svg Diagrama]]" as UC05
+  usecase "UC06 - Finalizar Pedido On-line\n[[../UC06_FinalizarPedidoOnline.puml Doc]] | [[DiagramaAtividade_UC06_FinalizarPedidoOnline.svg Diagrama]]" as UC06
+  usecase "UC07 - Acompanhar Pedido\n[[../UC07_AcompanharPedido.puml Doc]] | [[DiagramaAtividade_UC07_AcompanharPedido.svg Diagrama]]" as UC07
+  usecase "UC08 - Solicitar Cancelamento de Pedido\n[[../UC08_SolicitarCancelamentoDePedido.puml Doc]] | [[DiagramaAtividade_UC08_SolicitarCancelamentoDePedido.svg Diagrama]]" as UC08
+  usecase "UC09 - Avaliar Pedido\n[[../UC09_AvaliarPedido.puml Doc]] | [[DiagramaAtividade_UC09_AvaliarPedido.svg Diagrama]]" as UC09
+  usecase "UC10 - Consultar Histórico de Pedidos\n[[../UC10_ConsultarHistoricoDePedidos.puml Doc]] | [[DiagramaAtividade_UC10_ConsultarHistoricoDePedidos.svg Diagrama]]" as UC10
+  usecase "UC11 - Gerenciar Favoritos\n[[../UC11_GerenciarFavoritos.puml Doc]] | [[DiagramaAtividade_UC11_GerenciarFavoritos.svg Diagrama]]" as UC11
+}
+
+package "Módulo Operacional" {
+  usecase "UC12 - Gerenciar Pedidos On-line\n[[../UC12_GerenciarPedidosOnline.puml Doc]] | [[DiagramaAtividade_UC12_GerenciarPedidos.svg Diagrama]]" as UC12
+  usecase "UC13 - Analisar Cancelamento de Pedido\n[[../UC13_AnalisarCancelamentoDePedido.puml Doc]] | [[DiagramaAtividade_UC13_AnalisarCancelamentoDePedido.svg Diagrama]]" as UC13
+  usecase "UC14 - Gerenciar Pedidos Presenciais\n[[../UC14_GerenciarPedidosPresenciais.puml Doc]] | [[DiagramaAtividade_UC14_ExibirFilaDeProducaoDaCozinha.svg Diagrama]]" as UC14
+  usecase "UC15 - Gerenciar Pedidos na Cozinha\n[[../UC15_GerenciarPedidosNaCozinha.puml Doc]] | [[DiagramaAtividade_UC15_GerenciarEntregas.svg Diagrama]]" as UC15
+  usecase "UC16 - Gerenciar Entregas\n[[../UC16_GerenciarEntregas.puml Doc]] | [[DiagramaAtividade_UC16_GerenciarAtendimentoPresencialECaixa.svg Diagrama]]" as UC16
+  usecase "UC17 - Gerenciar Caixa\n[[../UC17_GerenciarCaixa.puml Doc]] | [[DiagramaAtividade_UC17_GerenciarUsuarios.svg Diagrama]]" as UC17
+}
+
+package "Módulo Administrativo" {
+  usecase "UC18 - Gerenciar Usuários\n[[../UC18_GerenciarUsuarios.puml Doc]] | [[DiagramaAtividade_UC18_GerenciarProdutos.svg Diagrama]]" as UC18
+  usecase "UC19 - Gerenciar Produtos\n[[../UC19_GerenciarProdutos.puml Doc]] | [[DiagramaAtividade_UC19_GerenciarInsumos.svg Diagrama]]" as UC19
+  usecase "UC20 - Gerenciar Insumos\n[[../UC20_GerenciarInsumos.puml Doc]] | [[DiagramaAtividade_UC20_GerenciarEstoque.svg Diagrama]]" as UC20
+  usecase "UC21 - Gerenciar Estoque\n[[../UC21_GerenciarEstoque.puml Doc]] | [[DiagramaAtividade_UC21_GerenciarPromocoes.puml Doc]]" as UC21
+  usecase "UC22 - Gerenciar Promoções\n[[../UC22_GerenciarPromocoes.puml Doc]] | [[DiagramaAtividade_UC22_GerenciarProgramaDeFidelidade.svg Diagrama]]" as UC22
+  usecase "UC23 - Gerenciar Cupons\n[[../UC23_GerenciarCupons.puml Doc]] | [[DiagramaAtividade_UC23_GerenciarEnderecosDeEntregaEFrete.svg Diagrama]]" as UC23
+  usecase "UC24 - Configurar Fidelidade\n[[../UC24_ConfigurarFidelidade.puml Doc]] | [[DiagramaAtividade_UC24_GerenciarHorariosDeFuncionamento.svg Diagrama]]" as UC24
+  usecase "UC25 - Gerenciar Funcionamento\n[[../UC25_GerenciarFuncionamento.puml Doc]] | [[DiagramaAtividade_UC25_GerenciarCardapioOnline.svg Diagrama]]" as UC25
+  usecase "UC26 - Gerar Relatórios Gerenciais\n[[../UC26_GerarRelatoriosGerenciais.puml Doc]] | [[DiagramaAtividade_UC26_VisualizarRelatoriosGerenciais.svg Diagrama]]" as UC26
+}
+
+cli --> UC01
+cli --> UC02
+cli --> UC03
+cli --> UC04
+cli --> UC05
+cli --> UC06
+cli --> UC07
+cli --> UC08
+cli --> UC09
+cli --> UC10
+cli --> UC11
+
+ate --> UC12
+ate --> UC13
+ate --> UC14
+
+coz --> UC15
+ent --> UC16
+cxa --> UC17
+
+ger --> UC18
+ger --> UC19
+ger --> UC20
+ger --> UC21
+ger --> UC22
+ger --> UC23
+ger --> UC24
+ger --> UC25
+ger --> UC26
+
+@enduml
